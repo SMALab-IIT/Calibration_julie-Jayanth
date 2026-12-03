@@ -1,0 +1,5 @@
+event,t_monotonic_s,t_from_experiment_start_s,wall_time
+t_centre_reached,1997203.188419,0.000000,2026-11-25T12:53:05.998
+t_circle_motion_start,1997211.506826,8.318407,
+t_circle_motion_end,1997222.234826,19.046407,
+t_circle_settle_end,1997223.748002,20.559583,

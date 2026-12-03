@@ -1,0 +1,5 @@
+event,t_monotonic_s,t_from_experiment_start_s,wall_time
+t_axis_start_reached,1988588.210132,0.000000,2026-11-25T10:29:31.020
+t_axis_motion_start,1988596.183149,7.973017,
+t_axis_motion_end,1988597.359149,9.149017,
+t_axis_settle_end,1988598.873219,10.663088,

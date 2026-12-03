@@ -1,0 +1,40 @@
+no,check,result,detail
+1,axis check,N/A,circle experiment
+2,axis check,N/A,circle experiment
+3,axis check,N/A,circle experiment
+4,axis check,N/A,circle experiment
+5,Circle centre positioning performed,PASS,settled reading
+6,Centre reached pose and joints captured,PASS,
+7,Centre-to-radius positioning,N/A,"one move: the line to the radius point is part of the recorded trajectory (experiment_phase = radial_line), no separate positioning"
+8,Radius-start milestone,N/A,not read: the arm passes the radius point inside the one move
+9,No positioning trajectory in the circle continuous data,PASS,timeline starts at motion_start_cmd; centre and radius moves write no continuous data
+11,Exactly one revolution,PASS,"planned 360.00 deg, executed (actual FK) 360.00 deg"
+12,End at centre + R u (REACHED),PASS,"end - target 0.104 mm, orientation 0.0000 deg"
+13,Max Cartesian speed <= 100 mm/s,PASS,planned peak 99.86 mm/s
+14,Max Cartesian acceleration <= 200 mm/s^2,PASS,planned peak 199.5 mm/s^2 (finite difference of 24 ms samples)
+15,Sample interval 20 ms,WARN,"analysis grid = 20 ms (exact). COMMANDED points are 24 ms apart: moveit_server plays a point in int(dt/8 ms) controller cycles, so 20 ms points would play in 16 ms and run 25% too fast (62.5 mm/s). Kept at 24 ms."
+16,Circle radius 100 mm (nominal),PASS,nominal 100 mm; circle run with R = 100.000 mm = the radius the arm really moved from the reached centre (nominal)
+17,Direction = existing CCW convention,PASS,"planned turn +360.0 deg about the plane normal (XY +Z, XZ -Y, YZ +X)"
+18,Milestones stored separately,PASS,"milestones.csv / Milestone_Poses sheet, never resampled"
+19,Continuous data starts at the motion-start event,PASS,t_common 0 = motion_start_cmd
+20,Actual feedback timestamps preserved,PASS,2051 of 2051 /joint_states samples keep their ROS header stamp
+21,Feedback rate measured,PASS,"/joint_states 86.5 Hz, median gap 8.0 ms"
+22,Missing feedback identifiable,PASS,"0 MISSING, 0 INVALID rows flagged; max gap 37.3 ms"
+23,Gaps > 40 ms not interpolated,PASS,0 rows bridged a long gap
+24,No FK or fill labelled as actual,PASS,actual joints only on VALID/INTERPOLATED rows; x_real only from the controller
+25,Raw data unchanged,PASS,Raw_* sheets are the files in dataset_raw/ as recorded
+26,Common timeline starts at the trajectory start,PASS,
+27,Common time step 0.020 s,PASS,
+28,One master clock,PASS,"time.monotonic() (CLOCK_MONOTONIC, shared by all processes)"
+29,Identical time arrays for all sources,PASS,every column of Common_Timeline_20ms is evaluated on the same rows
+30,Row count,PASS,610 rows
+31,Python = MATLAB interpolation,N/A,see matlab_compare.csv when compare_matlab_python.py has been run
+32,Lag not removed from primary results,PASS,best-fit lag 156 ms reported separately
+34,Circle geometry uses the reached centre + radius start,PASS,milestone-based
+35,Closure = Circle_End vs Circle_Radius_Start,PASS,
+36,Positioning excluded from tracking errors,PASS,tracking statistics use motion rows only
+37,Units consistent,PASS,"mm, deg, s throughout"
+38,Feedback covers the motion,PASS,340 of 340 motion rows have actual feedback
+39,Motion completed (not ended early by the driver),PASS,controller outcome arrived
+40,Recording covers the whole motion,PASS,"timeline ends 21.00 s, motion ends 17.11 s (command clock): end of the measured rest on the last motion point (before the J6 exit turn)"
+41,Arm reached the commanded last point (driver did not cut the end),PASS,largest |reached - commanded| end joint 0.000 deg

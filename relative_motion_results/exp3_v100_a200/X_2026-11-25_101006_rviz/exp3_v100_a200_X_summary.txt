@@ -1,0 +1,7 @@
+exp3_v100_a200  axis X +100 mm  vmax 100 mm/s  amax 200 mm/s^2  dt 0.008 s  (rviz)
+planned duration 1.512 s; sent every 3rd model point (24 ms)
+real move (app) dx +100.000 dy -0.000 dz +0.000 mm; along X 100.000 mm; error +0.000 mm
+off-axis drift dy dz -0.000 +0.000 mm (|drift| 0.000 mm); rotation change 0.0000 deg
+result REACHED (|end - target| 0.000 mm, limits 0.5 mm / 0.1 deg)
+peak joint speed model 26.09 deg/s (J1), robot 25.97 deg/s
+sent vs model: 64 motion points sent, 24 ms apart; max |target sent - model| 5.30e-07 deg

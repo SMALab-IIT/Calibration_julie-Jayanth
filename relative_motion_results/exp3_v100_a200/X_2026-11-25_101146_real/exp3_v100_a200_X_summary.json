@@ -1,0 +1,86 @@
+{
+ "task": "axis",
+ "experiment": 3,
+ "tag": "exp3_v100_a200",
+ "axis": "X",
+ "dist_mm": 100.0,
+ "vmax_mms": 100.0,
+ "amax_mms2": 200.0,
+ "dt_s": 0.008,
+ "send_dt_s": 0.024,
+ "send_every_nth_model_point": 3,
+ "resampled_for_sending": true,
+ "mode": "real",
+ "planned_duration_s": 1.512,
+ "model_samples": 190,
+ "start_pose_app": [
+  -263.034,
+  443.494,
+  799.769,
+  -166.283,
+  83.28,
+  -69.38
+ ],
+ "start_joints": [
+  -241.525,
+  32.674,
+  73.671,
+  66.636,
+  68.484,
+  90.985
+ ],
+ "peak_joint_speed_model_degs": 26.086205054707534,
+ "peak_joint": "J1",
+ "peak_joint_speed_model_per_joint_degs": [
+  26.086205054707534,
+  3.9801116032740538,
+  7.065844087581354,
+  9.899915997503285,
+  25.915711233528782,
+  2.9894808741328234
+ ],
+ "joint_limit_margin_deg": 59.015,
+ "sigma_min": 0.1261895835616076,
+ "model_trajectory": "exp3_v100_a200_X_model_8ms.csv",
+ "end_pose_app": [
+  -162.915,
+  443.503,
+  799.774,
+  -166.286,
+  83.28,
+  -69.383
+ ],
+ "end_joints": [
+  -265.191,
+  36.452,
+  79.921,
+  57.096,
+  91.99,
+  88.172
+ ],
+ "dx_mm": 100.119,
+ "dy_mm": 0.008999999999957708,
+ "dz_mm": 0.0049999999999954525,
+ "real_move_mm": 100.119,
+ "distance_error_mm": 0.11899999999999977,
+ "offaxis_drift_mm": 0.010295630140947823,
+ "drift": {
+  "names": "dy dz",
+  "d1": 0.008999999999957708,
+  "d2": 0.0049999999999954525
+ },
+ "rotation_change_deg": 0.0003516573322603447,
+ "drpy_deg": [
+  -0.0030000000000143245,
+  0.0,
+  -0.002999999999985903
+ ],
+ "end_vs_target_mm": 0.11944454780356924,
+ "result": "REACHED",
+ "model_move_of_reached_joints_mm": 99.99837177776092,
+ "real_minus_model_reached_mm": 0.12062822223907688,
+ "peak_joint_speed_robot_degs": 26.102449999999752,
+ "sent_vs_model_max_deg": 0.00011164492678972238,
+ "sent_vs_model": "64 motion points sent, 24 ms apart; max |target sent - model| 1.12e-04 deg; filter compensation on: servo_j points = target + lead, lead max 8.25 deg (sent_servo_j.csv)",
+ "robot_log": "exp3_v100_a200_X_robot_8ms.csv"
+}

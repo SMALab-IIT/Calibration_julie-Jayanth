@@ -1,0 +1,128 @@
+
+POSE 
+
+
+SIMULATION:
+
+#Open the terminals and source ROS
+
+cd ~/Videos/Julie-inspectionfinal
+source /opt/ros/*/setup.bash
+source install/setup.bash
+cd calibration_julie
+#Do this in every terminal you use.
+
+#Try it on the RViz mock arm first
+#In terminal 1, start the mock arm:
+
+ros2 launch jaka_zu5_moveit_config demo.launch.py use_rviz_sim:=true
+#In terminal 2, run the script:
+
+python3 ik_goto_check.py --pose X Y Z RX RY RZ --joints J1 J2 J3 J4 J5 J6 --run
+
+
+REAL:
+
+cd ~/Videos/Julie-inspectionfinal
+source install/setup.bash
+# terminal 1 — arm + gripper + wrist D435 (MANUAL workflow: no Julie safety hold)
+# auto_enable:=true powers on and enables the arm at startup. Since 9 Nov 2026 it is
+# off unless you add it. For Julie's voice workflow use context/JULIE_HARDWARE_RUN_SHEET.md.
+ros2 launch jaka_planner moveit_server.launch.py ip:=192.168.0.50 model:=zu5 \
+    use_gripper:=true gripper_ip:=192.168.0.75 use_camera:=true auto_enable:=true
+# terminal 2 — move_group + RViz + workcell
+ros2 launch jaka_zu5_moveit_config demo.launch.py use_rviz_sim:=false
+cd calibration_julie
+# terminal 3
+python3 ik_goto_check.py --pose X Y Z RX RY RZ --joints J1 J2 J3 J4 J5 J6 --run --real
+
+
+
+  # new pose   x y z rx ry rz : <type the 6 numbers from the app>
+  # new joints J1..J6        : <type the 6 numbers from the app>
+
+MOVEMENT 
+
+SIMULATION:
+RViz (mock arm)
+# Run this in every terminal first:
+
+
+cd ~/Videos/Julie-inspectionfinal
+source /opt/ros/*/setup.bash && source install/setup.bash
+#Terminal 1:
+
+
+ros2 launch jaka_zu5_moveit_config demo.launch.py use_rviz_sim:=true
+#Terminal 2:
+
+
+cd calibration_julie
+python3 ik_distance_check.py --pose X Y Z RX RY RZ --joints J1 J2 J3 J4 J5 J6 --ends x+100 x+200 x+250
+
+
+REAL : 
+#Terminal 1, from your tharun_commands. This connects to the controller at 192.168.0.50 and the gripper at 192.168.0.75, and auto_enable:=true powers on and enables the arm:
+
+ros2 launch jaka_planner moveit_server.launch.py ip:=192.168.0.50 model:=zu5 \
+    use_gripper:=true gripper_ip:=192.168.0.75 use_camera:=true auto_enable:=true
+    
+#Terminal 2, for RViz:
+
+ros2 launch jaka_zu5_moveit_config demo.launch.py use_rviz_sim:=false
+#Jog the arm to the start pose, then copy the pose and J1–J6 from the app at the same moment.
+#Terminal 3:
+
+cd calibration_julie
+python3 ik_distance_check.py --pose X Y Z RX RY RZ --joints J1 J2 J3 J4 J5 J6 --real
+
+
+CIRCLE
+
+SIMULATION:
+#Step 1. Open Terminal 1 and start the mock arm.
+
+
+cd ~/Videos/Julie-inspectionfinal
+source /opt/ros/humble/setup.bash && source install/setup.bash
+ros2 launch jaka_zu5_moveit_config demo.launch.py use_rviz_sim:=true
+#Wait until RViz opens and shows the arm.
+
+#Step 2. Open Terminal 2 and set it up.
+
+
+cd ~/Videos/Julie-inspectionfinal
+source /opt/ros/humble/setup.bash && source install/setup.bash
+cd calibration_julie
+python3 -c "import ergo_agent.motion_watch" && echo SOURCED_OK
+#XZ
+python3 ik_circle_check.py --pose -263.036 443.493 799.769 -166.283 83.280 -69.380 --joints -241.525 32.674 73.671 66.636 68.484 90.985 --plane XZ --radius 100 --dir ccw --check-only && python3 ik_circle_check.py --pose -263.036 443.493 799.769 -166.283 83.280 -69.380 --joints -241.525 32.674 73.671 66.636 68.484 90.985 --plane XZ --radius 100 --dir ccw 
+#XY
+python3 ik_circle_check.py --pose 335.059 170.173 747.693 6.488 -7.844 -130.364 --joints 0.529 0.446 87.874 181.485 100.165 -40.466 --plane XY --radius 100 --dir ccw --check-only && python3 ik_circle_check.py --pose 335.059 170.173 747.693 6.488 -7.844 -130.364 --joints 0.529 0.446 87.874 181.485 100.165 -40.466 --plane XY --radius 100 --dir ccw 
+#YZ
+python3 ik_circle_check.py --pose 615.376 118.261 783.234 -91.911 0.352 -84.711 --joints -4.966 26.723 69.531 81.804 100.261 0.006 --plane YZ --radius 100 --dir ccw --check-only && python3 ik_circle_check.py --pose 615.376 118.261 783.234 -91.911 0.352 -84.711 --joints -4.966 26.723 69.531 81.804 100.261 0.006 --plane YZ --radius 100 --dir ccw 
+
+REAL:
+
+#Step 7. Terminal 1: start the real arm. This connects to the controller at 192.168.0.50 and the gripper, and auto_enable:=true powers on the arm.
+
+
+cd ~/Videos/Julie-inspectionfinal
+source /opt/ros/humble/setup.bash && source install/setup.bash
+ros2 launch jaka_planner moveit_server.launch.py ip:=192.168.0.50 model:=zu5 \
+    use_gripper:=true gripper_ip:=192.168.0.75 use_camera:=true auto_enable:=true
+#Step 8. Terminal 2: start RViz for the real arm.
+
+
+cd ~/Videos/Julie-inspectionfinal
+source /opt/ros/humble/setup.bash && source install/setup.bash
+ros2 launch jaka_zu5_moveit_config demo.launch.py use_rviz_sim:=false
+
+#Step 11. Open Terminal 3, set it up, and check the plan. Nothing moves.
+
+
+cd ~/Videos/Julie-inspectionfinal
+source /opt/ros/humble/setup.bash && source install/setup.bash
+cd calibration_julie
+python3 ik_circle_check.py --pose X Y Z RX RY RZ --joints J1 J2 J3 J4 J5 J6 --plane XY --radius 50 --check-only
+&& python3 ik_circle_check.py --pose X Y Z RX RY RZ --joints J1 J2 J3 J4 J5 J6 --plane XY --radius 50 --real

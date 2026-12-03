@@ -1,0 +1,3 @@
+exp4_v150_a300 axis Z +100 mm CHECK ONLY: nothing moved
+vmax 150 mm/s, amax 300 mm/s^2, dt 0.008 s, planned duration 1.176 s
+peak joint speed (model) 40.81 deg/s (J3)

@@ -1,0 +1,45 @@
+{
+ "task": "axis",
+ "experiment": 1,
+ "tag": "exp1_v50_a100",
+ "axis": "Y",
+ "dist_mm": 100.0,
+ "vmax_mms": 50.0,
+ "amax_mms2": 100.0,
+ "dt_s": 0.008,
+ "send_dt_s": 0.024,
+ "send_every_nth_model_point": 3,
+ "resampled_for_sending": true,
+ "mode": "check",
+ "planned_duration_s": 2.52,
+ "model_samples": 316,
+ "start_pose_app": [
+  -263.034,
+  443.494,
+  799.769,
+  -166.283,
+  83.28,
+  -69.38
+ ],
+ "start_joints": [
+  -241.525,
+  32.674,
+  73.671,
+  66.636,
+  68.484,
+  90.985
+ ],
+ "peak_joint_speed_model_degs": 5.953366290162194,
+ "peak_joint": "J4",
+ "peak_joint_speed_model_per_joint_degs": [
+  4.626476418750826,
+  1.2904641296677255,
+  5.135298413583769,
+  5.953366290162194,
+  4.592372556163355,
+  0.5977448029534571
+ ],
+ "joint_limit_margin_deg": 59.015,
+ "sigma_min": 0.16703266849564485,
+ "model_trajectory": "exp1_v50_a100_Y_model_8ms.csv"
+}

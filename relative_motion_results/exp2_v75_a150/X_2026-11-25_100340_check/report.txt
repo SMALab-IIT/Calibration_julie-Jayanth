@@ -1,0 +1,65 @@
+================ SPEED EXPERIMENT, AXIS MOVE (CHECK) ================
+MY model from Jaka_zu5_fk_validate6.m: A = Rx(alpha) Tx(a) Rz(theta) Tz(d)
+   alpha [rad]     a [mm]  theta0     d [mm]  joint
+   +0.00000     0.00000  +0.0000    120.150   J1
+   +1.57080     0.00000  +0.0000      0.000   J2
+   +0.00000   430.00000  +0.0000      0.000   J3
+   +0.00000     0.00000  +1.5708      0.000   fixed
+   +0.00000    -0.01185  -1.5708      0.000   fixed
+   +0.00000   368.50000  +0.0000   -114.000   J4
+   +0.00000     0.00000  +1.5708      0.000   fixed
+   +0.00000  -113.50000  -1.5708      0.000   fixed
+   +1.57080     0.00000  +0.0000      0.000   J5
+   +0.00000     0.00000  +1.5708      0.000   fixed
+   +0.00000   107.00000  -1.5708      0.000   fixed
+   -1.57080     0.00000  +0.0000      0.000   J6
+tcp [mm] [-10.687   1.676 153.578]
+limits [deg] J1 -360..360  J2 -85..265  J3 -175..175  J4 -85..265  J5 -360..360  J6 -150..150
+
+================ START (typed in the command) ================
+joints [deg]      : -241.525 32.674 73.671 66.636 68.484 90.985
+app pose          : -263.034 443.494 799.769 -166.283 83.280 -69.380
+MY FK of joints   : -262.761 442.888 799.492 -166.283 83.280 -69.380
+app - MY FK       : -0.273 +0.606 +0.277 mm  |0.720| mm (absolute offset of MY model here: cancels in end - start)
+IK(FK) - joints   : max 0.00e+00 deg -> PASS (limit 0.001)
+
+================ SPEED EXPERIMENT ================
+experiment      : Exp 2
+task            : axis X +100 mm (other two axes and the orientation held), one start, no return
+vmax / amax     : 75 mm/s / 150 mm/s^2 (trapezoid)
+dt              : 0.008 s (model trajectory, IK sampling, robot log)
+planned duration: 1.848 s of motion, 232 model samples
+results tag     : exp2_v75_a150
+
+---- JOINT CHECK on the 232 model samples (before anything is sent) ----
+[PASS] peak joint speed 20.12 deg/s on J1 (limit 90 deg/s); per joint: J1 20.1 J2 3.0 J3 5.5 J4 7.5 J5 20.0 J6 2.3
+[PASS] joint ranges: closest 59.0 deg to a limit (J6)
+[PASS] sigma_min 0.1262 (warn below 0.05, fail below 0.01)
+
+---- STREAM CHECK: can the 8 ms joint trajectory be sent to the robot at 8 ms? ----
+[NO]  The real driver can not take points every 8 ms:
+      - moveit_server plays each point in int(dt / 8 ms) whole controller cycles: 8 ms points = 1 cycle, and
+        float rounding can make that 0 cycles (the reason the 24 ms points carry 25.6 ms stamps).
+      - it sends every point with servo_j, 8.2-8.4 ms per point (measured 15/16 Nov), slower than a 8 ms
+        playback, so the stream falls behind the arm. The 18 Nov run streamed at 8 ms: the points arrived 9-47 ms
+        apart, the arm juddered and the emergency stop was pressed.
+      WHAT IS SENT INSTEAD: every 3rd point of the same 8 ms trajectory = one point every 24 ms (3 controller
+      cycles). Same trapezoid, same IK, the duration rounded up to the 24 ms grid, so the sent points ARE model
+      points (no resampling, no interpolation). The model trajectory and the robot log stay at 8 ms. After the
+      move the points really sent are compared with the 8 ms model (sent_vs_model_max_deg).
+
+---- FILTER COMPENSATION (real arm, default; --no-lpf-comp turns it off) ----
+      moveit_server.cpp filters every servo_j point with a 0.5 Hz 1st-order joint low-pass (tau 0.318 s). Without
+      compensation the 23 Nov Exp 3 circles ran 3.5-5 mm inside the circle and were cancelled at the 5 mm limit.
+      SENT = plan + 0.318 s x joint speed (on the 24 ms send grid), so the FILTERED arm follows the plan. The model,
+      the checks, commanded.csv and the pass limits stay on the plan; the sent points go to move/dataset_raw/sent_servo_j.csv.
+      lead max 6.37 deg (J1); joint speed of the sent points peak 24.7 deg/s (limit 90) -> PASS
+
+model trajectory: /home/julie/Videos/Julie-inspectionfinal/calibration_julie/relative_motion_results/exp2_v75_a150/X_2026-11-25_100340_check/exp2_v75_a150_X_model_8ms.csv (232 rows, 0.008 s apart, 1.848 s)
+model hold error on the held axes 0.000 um, orientation 0.0000 mdeg
+summary: /home/julie/Videos/Julie-inspectionfinal/calibration_julie/relative_motion_results/exp2_v75_a150/X_2026-11-25_100340_check/exp2_v75_a150_X_summary.json / .txt
+plots: /home/julie/Videos/Julie-inspectionfinal/calibration_julie/relative_motion_results/exp2_v75_a150/X_2026-11-25_100340_check/exp2_v75_a150_X_plots.png
+
+Check only: nothing moved, no row added to the summary table. model_move.py repeats IK, limits, speeds, singularity and collisions on the points it sends before anything moves.
+
+Saved: /home/julie/Videos/Julie-inspectionfinal/calibration_julie/relative_motion_results/exp2_v75_a150/X_2026-11-25_100340_check

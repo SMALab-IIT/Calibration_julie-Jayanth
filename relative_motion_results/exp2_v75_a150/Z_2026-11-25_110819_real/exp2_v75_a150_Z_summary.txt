@@ -1,0 +1,7 @@
+exp2_v75_a150  axis Z +100 mm  vmax 75 mm/s  amax 150 mm/s^2  dt 0.008 s  (real)
+planned duration 1.848 s; sent every 3rd model point (24 ms)
+real move (app) dx +0.010 dy -0.019 dz +100.103 mm; along Z 100.103 mm; error +0.103 mm
+off-axis drift dx dy +0.010 -0.019 mm (|drift| 0.021 mm); rotation change 0.0001 deg
+result REACHED (|end - target| 0.105 mm, limits 0.5 mm / 0.1 deg)
+peak joint speed model 22.41 deg/s (J3), robot 26.00 deg/s
+sent vs model: 78 motion points sent, 24 ms apart; max |target sent - model| 4.28e-04 deg; filter compensation on: servo_j points = target + lead, lead max 7.09 deg (sent_servo_j.csv)

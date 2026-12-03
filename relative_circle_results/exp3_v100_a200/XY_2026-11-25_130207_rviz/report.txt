@@ -1,0 +1,93 @@
+================ SPEED EXPERIMENT, CIRCLE (RVIZ) ================
+MY model from Jaka_zu5_fk_validate6.m: A = Rx(alpha) Tx(a) Rz(theta) Tz(d)
+   alpha [rad]     a [mm]  theta0     d [mm]  joint
+   +0.00000     0.00000  +0.0000    120.150   J1
+   +1.57080     0.00000  +0.0000      0.000   J2
+   +0.00000   430.00000  +0.0000      0.000   J3
+   +0.00000     0.00000  +1.5708      0.000   fixed
+   +0.00000    -0.01185  -1.5708      0.000   fixed
+   +0.00000   368.50000  +0.0000   -114.000   J4
+   +0.00000     0.00000  +1.5708      0.000   fixed
+   +0.00000  -113.50000  -1.5708      0.000   fixed
+   +1.57080     0.00000  +0.0000      0.000   J5
+   +0.00000     0.00000  +1.5708      0.000   fixed
+   +0.00000   107.00000  -1.5708      0.000   fixed
+   -1.57080     0.00000  +0.0000      0.000   J6
+tcp [mm] [-10.687   1.676 153.578]
+limits [deg] J1 -360..360  J2 -85..265  J3 -175..175  J4 -85..265  J5 -360..360  J6 -150..150
+
+================ CENTRE (typed in the command) ================
+joints [deg]      : 0.529 0.446 87.873 181.486 100.165 -40.466
+app pose          : 335.058 170.175 747.693 6.489 -7.844 -130.365
+C_model = MY FK   : 334.834 170.016 747.441 6.488 -7.844 -130.365
+app - C_model     : +0.224 +0.159 +0.252 mm  |0.373| mm (absolute offset of MY model: cancels in end - centre)
+IK(C_model) - joints: max 0.00e+00 deg -> PASS (limit 0.001)
+
+================ SPEED EXPERIMENT ================
+experiment      : Exp 3
+task            : plane XY: line centre -> S = C + 100 mm along +X, then one full circle CCW back to S, one move, no return
+vmax / amax     : 100 mm/s / 200 mm/s^2 (trapezoid)
+dt              : 0.008 s (model trajectory, IK sampling, robot log)
+planned duration: 8.304 s of motion, 1039 model samples
+results tag     : exp3_v100_a200
+                  (line 1.512 s + circle 6.792 s, the same vmax / amax for both)
+
+---- JOINT CHECK on the 1039 model samples (before anything is sent) ----
+[PASS] peak joint speed 25.81 deg/s on J6 (limit 90 deg/s); per joint: J1 25.4 J2 3.2 J3 19.1 J4 16.0 J5 0.7 J6 25.8
+[PASS] joint ranges: closest 67.5 deg to a limit (J4)
+[PASS] sigma_min 0.1444 (warn below 0.05, fail below 0.01)
+[PASS] the circle closes in joint space: end vs S joints 3.65e-11 deg
+
+---- STREAM CHECK: can the 8 ms joint trajectory be sent to the robot at 8 ms? ----
+[NO]  The real driver can not take points every 8 ms:
+      - moveit_server plays each point in int(dt / 8 ms) whole controller cycles: 8 ms points = 1 cycle, and
+        float rounding can make that 0 cycles (the reason the 24 ms points carry 25.6 ms stamps).
+      - it sends every point with servo_j, 8.2-8.4 ms per point (measured 15/16 Nov), slower than a 8 ms
+        playback, so the stream falls behind the arm. The 18 Nov run streamed at 8 ms: the points arrived 9-47 ms
+        apart, the arm juddered and the emergency stop was pressed.
+      WHAT IS SENT INSTEAD: every 3rd point of the same 8 ms trajectory = one point every 24 ms (3 controller
+      cycles). Same trapezoid, same IK, the duration rounded up to the 24 ms grid, so the sent points ARE model
+      points (no resampling, no interpolation). The model trajectory and the robot log stay at 8 ms. After the
+      move the points really sent are compared with the 8 ms model (sent_vs_model_max_deg).
+
+model trajectory: /home/julie/Videos/Julie-inspectionfinal/calibration_julie/relative_circle_results/exp3_v100_a200/XY_2026-11-25_130207_rviz/exp3_v100_a200_XY_model_8ms.csv (1039 rows, 0.008 s apart, 8.304 s)
+model deviation from the circle: radial 0.000 um, out of plane 0.000 um
+
+---- place the mock arm at the centre: joint move, largest joint 0.000 deg ----
+
+centre (SIMULATION, read from the mock arm): pose 334.834 170.016 747.441 6.488 -7.844 -130.365 | joints 0.529 0.446 87.873 181.486 100.165 -40.466
+[milestone] Circle_Centre: pose 334.834 170.016 747.441 6.488 -7.844 -130.365 | joints 0.529 0.446 87.873 181.486 100.165 -40.466 (mock arm: /joint_states + URDF FK (simulation))
+
+---- One move: line to S, then the circle, at 100 mm/s, 200 mm/s^2 (model_move.py --line-circle) ----
+trace: exp3_v100_a200_XY_robot_8ms.csv | 1426 rows over 11.40 s (125 Hz) | measured 1426, blank 0 | worst pos err 0.504 mm, ori 0.0001 deg | peak tool 112.6 mm/s | feedback gap max 3.9 ms
+
+END pose (back at the radius point S) (SIMULATION, read from the mock arm): pose 434.834 170.016 747.441 6.488 -7.844 -130.365 | joints 0.405 2.714 69.750 197.363 100.165 -40.340
+[milestone] Circle_End: pose 434.834 170.016 747.441 6.488 -7.844 -130.365 | joints 0.405 2.714 69.750 197.363 100.165 -40.340 (mock arm: /joint_states + URDF FK (simulation))
+[dataset] circle_XY_exp3_v100_a200: PASS | 493 rows (motion 340) | valid 2, interpolated 491, missing 0 | source /joint_states | QC: 31 PASS, 1 WARN, 0 FAIL
+   [WARN] 15 Sample interval 20 ms: analysis grid = 20 ms (exact). COMMANDED points are 24 ms apart: moveit_server plays a point in int(dt/8 ms) controller cycles, so 20 ms points would play in 16 ms and run 25% too fast (62.5 mm/s). Kept at 24 ms.
+workbook: /home/julie/Videos/Julie-inspectionfinal/calibration_julie/relative_circle_results/exp3_v100_a200/XY_2026-11-25_130207_rviz/circle_XY_synchronized.xlsx
+master  : /home/julie/Videos/Julie-inspectionfinal/calibration_julie/validation_results/JAKA_ZU5_trajectory_validation_master.xlsx
+
+================ RESULT: plane XY, R 100 mm (app end - app centre) ================
+  delta = end - centre   : dx +100.000  dy -0.000  dz +0.000 mm   |delta| 100.000 mm
+  radius error |delta|-R : -0.000 mm
+  closure |end - S|      : 0.000 mm  (S = centre + R u, where the circle starts and ends)
+  out-of-plane delta.n   : +0.000 mm
+  direction error        : 0.0000 deg (angle between delta and u)
+  orientation error      : 0.0000 deg (drpy +0.0000 +0.0000 +0.0000)
+  -> REACHED (closure <= 0.5 mm and orientation <= 0.1 deg)
+  MY model, joints really reached: radius error -0.000 mm, out of plane +0.000 mm -> real - model -0.000 mm
+
+---- points sent vs the 8 ms model ----
+347 motion points sent, 24 ms apart; max |target sent - model| 5.16e-07 deg
+robot log: /home/julie/Videos/Julie-inspectionfinal/calibration_julie/relative_circle_results/exp3_v100_a200/XY_2026-11-25_130207_rviz/exp3_v100_a200_XY_robot_8ms.csv
+  1426 rows every 0.008 s over 11.40 s (whole task), 1426 with real feedback; pose = MY FK of the logged joints (the controller gives no pose at this rate)
+peak joint speed: model 25.81 deg/s (J6), robot 25.86 deg/s
+robot log (MY FK): closure 0.001 mm (end of the lap, t 11.40 s, vs S = C + R u), radius error -0.000 mm, out of plane +0.000 mm; corner cut at S 0.005 mm (closest approach at t 3.08 s: the arm does not stop at S)
+plots: /home/julie/Videos/Julie-inspectionfinal/calibration_julie/relative_circle_results/exp3_v100_a200/XY_2026-11-25_130207_rviz/exp3_v100_a200_XY_plots.png
+summary: /home/julie/Videos/Julie-inspectionfinal/calibration_julie/relative_circle_results/exp3_v100_a200/XY_2026-11-25_130207_rviz/exp3_v100_a200_XY_summary.json / .txt
+summary table: one row appended to /home/julie/Videos/Julie-inspectionfinal/calibration_julie/speed_experiment_summary.csv
+
+Run complete. Reset the robot manually to the start pose, then run the next experiment.
+
+Saved: /home/julie/Videos/Julie-inspectionfinal/calibration_julie/relative_circle_results/exp3_v100_a200/XY_2026-11-25_130207_rviz

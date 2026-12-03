@@ -1,0 +1,7 @@
+exp2_v75_a150  circle XZ R 100 mm CCW  vmax 75 mm/s  amax 150 mm/s^2  dt 0.008 s  (real)
+planned duration 10.728 s (line 1.848 + circle 8.880); sent every 3rd model point (24 ms)
+app: radius error +0.119 mm, closure 0.119 mm, out of plane -0.009 mm, direction 0.0059 deg, orientation 0.0001 deg
+result REACHED (closure <= 0.5 mm, orientation <= 0.1 deg)
+robot log (MY FK): closure 0.008 mm, radius error -0.002 mm, corner cut at S 0.069 mm
+peak joint speed model 20.12 deg/s (J1), robot 23.43 deg/s
+sent vs model: 448 motion points sent, 24 ms apart; max |target sent - model| 4.93e-04 deg; filter compensation on: servo_j points = target + lead, lead max 6.37 deg (sent_servo_j.csv)

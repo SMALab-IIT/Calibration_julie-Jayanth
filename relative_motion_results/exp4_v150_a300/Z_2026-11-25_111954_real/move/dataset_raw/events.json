@@ -1,0 +1,31 @@
+{
+ "kind": "axis",
+ "real": true,
+ "master_clock": "time.monotonic() (CLOCK_MONOTONIC, shared by all processes)",
+ "t0_monotonic": 1991616.604809595,
+ "t0_wall_unix": 1795585799.4147866,
+ "ros_minus_monotonic_s": 1793594182.809977,
+ "note_ros": "ROS header stamps = ROS clock = wall clock here (no sim time); master t = stamp - (wall - monotonic)",
+ "dt_cmd_s": 0.024,
+ "n_points": 305,
+ "n_pre_motion": 139,
+ "t_ramp_s": 1.008,
+ "t_hold_s": 2.328,
+ "events_rel_t0_s": {
+  "goal_sent": 0.0,
+  "motion_start_cmd": 3.336,
+  "motion_end_cmd": 4.5120000000000005,
+  "trajectory_end_cmd": 7.296,
+  "timeline_end_cmd": 6.792,
+  "result_received": 7.992949838051572,
+  "settle_end": 9.494757991051301,
+  "outcome": "arrived"
+ },
+ "phase_codes": "0 ramp, 1 hold, 2 motion, 3 rest (end of a closed path), 4 exit (J6 turn, closed path)",
+ "stream_model": {
+  "s_per_point": 0.0095,
+  "margin_s": 0.5
+ },
+ "lpf_comp_hz": 0.5,
+ "line_start_from": "joints"
+}

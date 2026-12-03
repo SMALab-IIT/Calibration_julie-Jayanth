@@ -1,0 +1,7 @@
+exp1_v50_a100  circle XY R 100 mm CCW  vmax 50 mm/s  amax 100 mm/s^2  dt 0.008 s  (rviz)
+planned duration 15.600 s (line 2.520 + circle 13.080); sent every 3rd model point (24 ms)
+app: radius error +0.000 mm, closure 0.000 mm, out of plane +0.000 mm, direction 0.0000 deg, orientation 0.0000 deg
+result REACHED (closure <= 0.5 mm, orientation <= 0.1 deg)
+robot log (MY FK): closure 0.002 mm, radius error -0.000 mm, corner cut at S 0.003 mm
+peak joint speed model 12.91 deg/s (J6), robot 13.17 deg/s
+sent vs model: 651 motion points sent, 24 ms apart; max |target sent - model| 5.11e-07 deg

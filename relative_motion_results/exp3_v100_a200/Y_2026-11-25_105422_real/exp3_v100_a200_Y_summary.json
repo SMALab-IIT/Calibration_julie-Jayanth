@@ -1,0 +1,86 @@
+{
+ "task": "axis",
+ "experiment": 3,
+ "tag": "exp3_v100_a200",
+ "axis": "Y",
+ "dist_mm": 100.0,
+ "vmax_mms": 100.0,
+ "amax_mms2": 200.0,
+ "dt_s": 0.008,
+ "send_dt_s": 0.024,
+ "send_every_nth_model_point": 3,
+ "resampled_for_sending": true,
+ "mode": "real",
+ "planned_duration_s": 1.512,
+ "model_samples": 190,
+ "start_pose_app": [
+  -263.034,
+  443.494,
+  799.769,
+  -166.283,
+  83.28,
+  -69.38
+ ],
+ "start_joints": [
+  -241.525,
+  32.674,
+  73.671,
+  66.636,
+  68.484,
+  90.985
+ ],
+ "peak_joint_speed_model_degs": 11.60175629198693,
+ "peak_joint": "J4",
+ "peak_joint_speed_model_per_joint_degs": [
+  8.608571707871306,
+  2.447380599824328,
+  9.680802378258704,
+  11.60175629198693,
+  8.545972142642313,
+  1.0972479632991963
+ ],
+ "joint_limit_margin_deg": 59.015,
+ "sigma_min": 0.1670326684956713,
+ "model_trajectory": "exp3_v100_a200_Y_model_8ms.csv",
+ "end_pose_app": [
+  -263.021,
+  543.577,
+  799.767,
+  -166.282,
+  83.28,
+  -69.379
+ ],
+ "end_joints": [
+  -249.231,
+  30.601,
+  64.931,
+  77.743,
+  76.135,
+  90.018
+ ],
+ "dx_mm": 0.012999999999976808,
+ "dy_mm": 100.08299999999997,
+ "dz_mm": -0.0019999999999527063,
+ "real_move_mm": 100.08299999999997,
+ "distance_error_mm": 0.08299999999996999,
+ "offaxis_drift_mm": 0.013152946437935792,
+ "drift": {
+  "names": "dx dz",
+  "d1": 0.012999999999976808,
+  "d2": -0.0019999999999527063
+ },
+ "rotation_change_deg": 0.00011721911075328471,
+ "drpy_deg": [
+  0.0009999999999763531,
+  0.0,
+  0.0009999999999763531
+ ],
+ "end_vs_target_mm": 0.0840357066965836,
+ "result": "REACHED",
+ "model_move_of_reached_joints_mm": 100.00332440368584,
+ "real_minus_model_reached_mm": 0.07967559631413224,
+ "peak_joint_speed_robot_degs": 15.103224999999995,
+ "sent_vs_model_max_deg": 0.0004045675570552021,
+ "sent_vs_model": "64 motion points sent, 24 ms apart; max |target sent - model| 4.05e-04 deg; filter compensation on: servo_j points = target + lead, lead max 3.68 deg (sent_servo_j.csv)",
+ "robot_log": "exp3_v100_a200_Y_robot_8ms.csv"
+}

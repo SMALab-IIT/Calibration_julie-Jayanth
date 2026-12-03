@@ -1,0 +1,86 @@
+{
+ "task": "axis",
+ "experiment": 1,
+ "tag": "exp1_v50_a100",
+ "axis": "Z",
+ "dist_mm": 100.0,
+ "vmax_mms": 50.0,
+ "amax_mms2": 100.0,
+ "dt_s": 0.008,
+ "send_dt_s": 0.024,
+ "send_every_nth_model_point": 3,
+ "resampled_for_sending": true,
+ "mode": "real",
+ "planned_duration_s": 2.52,
+ "model_samples": 316,
+ "start_pose_app": [
+  -263.034,
+  443.494,
+  799.769,
+  -166.283,
+  83.28,
+  -69.38
+ ],
+ "start_joints": [
+  -241.525,
+  32.674,
+  73.671,
+  66.636,
+  68.484,
+  90.985
+ ],
+ "peak_joint_speed_model_degs": 15.49350353285081,
+ "peak_joint": "J3",
+ "peak_joint_speed_model_per_joint_degs": [
+  3.836110590782482e-05,
+  8.427438386390804,
+  15.49350353285081,
+  7.0660632995286505,
+  3.807355278695468e-05,
+  5.0387689043418504e-06
+ ],
+ "joint_limit_margin_deg": 59.01498984165782,
+ "sigma_min": 0.12466050285752855,
+ "model_trajectory": "exp1_v50_a100_Z_model_8ms.csv",
+ "end_pose_app": [
+  -263.024,
+  443.475,
+  899.872,
+  -166.283,
+  83.28,
+  -69.38
+ ],
+ "end_joints": [
+  -241.525,
+  47.795,
+  46.971,
+  78.215,
+  68.484,
+  90.985
+ ],
+ "dx_mm": 0.009999999999990905,
+ "dy_mm": -0.019000000000005457,
+ "dz_mm": 100.10299999999995,
+ "real_move_mm": 100.10299999999995,
+ "distance_error_mm": 0.1029999999999518,
+ "offaxis_drift_mm": 0.021470910553584483,
+ "drift": {
+  "names": "dx dy",
+  "d1": 0.009999999999990905,
+  "d2": -0.019000000000005457
+ },
+ "rotation_change_deg": 0.0,
+ "drpy_deg": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "end_vs_target_mm": 0.10521406750045402,
+ "result": "REACHED",
+ "model_move_of_reached_joints_mm": 99.99824849465858,
+ "real_minus_model_reached_mm": 0.10475150534136901,
+ "peak_joint_speed_robot_degs": 16.49495000000004,
+ "sent_vs_model_max_deg": 0.0004048338830244802,
+ "sent_vs_model": "106 motion points sent, 24 ms apart; max |target sent - model| 4.05e-04 deg; filter compensation on: servo_j points = target + lead, lead max 4.91 deg (sent_servo_j.csv)",
+ "robot_log": "exp1_v50_a100_Z_robot_8ms.csv"
+}

@@ -1,0 +1,41 @@
+no,check,result,detail
+1,Axis start captured after positioning,PASS,simulation reading
+2,Axis trajectory starts at the reached start pose,PASS,planned first point - Axis_Start = 0.0000 mm
+3,Axis endpoint is +100 mm along X,PASS,planned displacement [100.   0.   0.] mm
+4,No positioning trajectory in the axis continuous data,PASS,timeline starts at motion_start_cmd = 1.562 s after the goal (ramp 1.01 s + hold 0.50 s excluded)
+5,circle check,N/A,axis experiment
+6,circle check,N/A,axis experiment
+7,circle check,N/A,axis experiment
+8,circle check,N/A,axis experiment
+9,circle check,N/A,axis experiment
+10,circle check,N/A,axis experiment
+11,circle check,N/A,axis experiment
+12,circle check,N/A,axis experiment
+13,Max Cartesian speed <= 75 mm/s,PASS,planned peak 74.40 mm/s
+14,Max Cartesian acceleration <= 150 mm/s^2,PASS,planned peak 147.6 mm/s^2 (finite difference of 24 ms samples)
+15,Sample interval 20 ms,WARN,"analysis grid = 20 ms (exact). COMMANDED points are 24 ms apart: moveit_server plays a point in int(dt/8 ms) controller cycles, so 20 ms points would play in 16 ms and run 25% too fast (62.5 mm/s). Kept at 24 ms."
+16,circle radius,N/A,axis experiment
+17,circle direction,N/A,axis experiment
+18,Milestones stored separately,PASS,"milestones.csv / Milestone_Poses sheet, never resampled"
+19,Continuous data starts at the motion-start event,PASS,t_common 0 = motion_start_cmd
+20,Actual feedback timestamps preserved,PASS,4916 of 4916 /joint_states samples keep their ROS header stamp
+21,Feedback rate measured,PASS,"/joint_states 992.7 Hz, median gap 1.0 ms"
+22,Missing feedback identifiable,PASS,"0 MISSING, 0 INVALID rows flagged; max gap 2.2 ms"
+23,Gaps > 40 ms not interpolated,PASS,0 rows bridged a long gap
+24,No FK or fill labelled as actual,PASS,actual joints only on VALID/INTERPOLATED rows; x_real only from the controller
+25,Raw data unchanged,PASS,Raw_* sheets are the files in dataset_raw/ as recorded
+26,Common timeline starts at the trajectory start,PASS,
+27,Common time step 0.020 s,PASS,
+28,One master clock,PASS,"time.monotonic() (CLOCK_MONOTONIC, shared by all processes)"
+29,Identical time arrays for all sources,PASS,every column of Common_Timeline_20ms is evaluated on the same rows
+30,Row count,PASS,170 rows
+31,Python = MATLAB interpolation,N/A,see matlab_compare.csv when compare_matlab_python.py has been run
+32,Lag not removed from primary results,PASS,best-fit lag 4 ms reported separately
+33,Errors use the reached start,PASS,milestone-based
+35,Closure = Circle_End vs Circle_Radius_Start,N/A,
+36,Positioning excluded from tracking errors,PASS,tracking statistics use motion rows only
+37,Units consistent,PASS,"mm, deg, s throughout"
+38,Feedback covers the motion,PASS,93 of 93 motion rows have actual feedback
+39,Motion completed (not ended early by the driver),PASS,controller outcome arrived
+40,Recording covers the whole motion,PASS,"timeline ends 4.95 s, motion ends 3.41 s (command clock): settling until the recording stopped"
+41,Arm reached the commanded last point (driver did not cut the end),PASS,largest |reached - commanded| end joint 0.000 deg

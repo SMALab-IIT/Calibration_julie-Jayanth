@@ -1,0 +1,34 @@
+quantity,unit,n,max,min,mean,rms,std,max_abs
+position_error_mm,mm,655,0.202981,0.000333,0.121893,0.123648,0.020757,0.202981
+orientation_error_deg,deg,655,0.000002,0.000000,0.000001,0.000001,0.000000,0.000002
+path_error_mm,mm,857,0.001796,0.000000,0.000879,0.001110,0.000677,0.001796
+x_tracking_error_mm,mm,655,0.184600,-0.135674,0.000077,0.088063,0.088063,0.184600
+y_tracking_error_mm,mm,655,0.138784,-0.132263,0.000116,0.086797,0.086797,0.138784
+z_tracking_error_mm,mm,655,0.000006,-0.000005,-0.000000,0.000002,0.000002,0.000006
+J1_error_deg,deg,655,0.035382,-0.018675,0.000016,0.016169,0.016169,0.035382
+J2_error_deg,deg,655,0.003204,-0.004017,-0.000000,0.002058,0.002058,0.004017
+J3_error_deg,deg,655,0.022145,-0.033777,-0.000018,0.014801,0.014801,0.033777
+J4_error_deg,deg,655,0.031935,-0.021951,0.000015,0.014028,0.014028,0.031935
+J5_error_deg,deg,655,0.000916,-0.000809,-0.000000,0.000449,0.000449,0.000916
+J6_error_deg,deg,655,0.018971,-0.035947,-0.000016,0.016414,0.016414,0.035947
+radial_error_mm,mm,731,0.000766,-0.001513,-0.000003,0.000063,0.000063,0.001513
+position_error_lag_compensated_mm,mm,655,0.103000,0.001712,0.069994,0.071074,0.012346,0.103000
+"Circle_Centre: reached pose - MY FK(reached joints), position",mm,1,0.000001,,,,,
+"Circle_Centre: reached pose - MY FK(reached joints), rotation",deg,1,0.000001,,,,,
+"Circle_End: reached pose - MY FK(reached joints), position",mm,1,0.000007,,,,,
+"Circle_End: reached pose - MY FK(reached joints), rotation",deg,1,0.000001,,,,,
+radius_error_mm,mm,1,0.000000,,,,,
+out_of_plane_mm,mm,1,0.000000,,,,,
+direction_error_deg,deg,1,0.000000,,,,,
+orientation_error_deg,deg,1,0.000000,,,,,
+end_vs_target_mm,mm,1,0.000000,,,,,
+model_reached_radius_error_mm,mm,1,0.000006,,,,,
+real_minus_model_reached_mm,mm,1,-0.000006,,,,,
+fit_radius_mm,mm,1,99.999997,,,,,
+fit_radius_error_mm,mm,1,-0.000003,,,,,
+fit_plane_tilt_deg,deg,1,0.000000,,,,,
+flatness_mm,mm,1,0.000006,,,,,
+executed_turn_deg,deg,1,360.000691,,,,,
+end_joint_shortfall_max_deg,deg,1,0.000000,,,,,
+stopped_short_norm_mm,mm,1,0.000000,,,,,
+model_vs_controller_at_end_norm_mm,mm,1,0.000007,,,,,

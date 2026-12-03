@@ -1,0 +1,7 @@
+exp4_v150_a300  axis Y +100 mm  vmax 150 mm/s  amax 300 mm/s^2  dt 0.008 s  (rviz)
+planned duration 1.176 s; sent every 3rd model point (24 ms)
+real move (app) dx -0.000 dy +100.000 dz +0.000 mm; along Y 100.000 mm; error -0.000 mm
+off-axis drift dx dz -0.000 +0.000 mm (|drift| 0.000 mm); rotation change 0.0000 deg
+result REACHED (|end - target| 0.000 mm, limits 0.5 mm / 0.1 deg)
+peak joint speed model 16.95 deg/s (J4), robot 16.88 deg/s
+sent vs model: 50 motion points sent, 24 ms apart; max |target sent - model| 5.00e-07 deg

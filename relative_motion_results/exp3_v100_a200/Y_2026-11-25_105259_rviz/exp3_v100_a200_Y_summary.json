@@ -1,0 +1,86 @@
+{
+ "task": "axis",
+ "experiment": 3,
+ "tag": "exp3_v100_a200",
+ "axis": "Y",
+ "dist_mm": 100.0,
+ "vmax_mms": 100.0,
+ "amax_mms2": 200.0,
+ "dt_s": 0.008,
+ "send_dt_s": 0.024,
+ "send_every_nth_model_point": 3,
+ "resampled_for_sending": true,
+ "mode": "rviz",
+ "planned_duration_s": 1.512,
+ "model_samples": 190,
+ "start_pose_app": [
+  -263.034,
+  443.494,
+  799.769,
+  -166.283,
+  83.28,
+  -69.38
+ ],
+ "start_joints": [
+  -241.525,
+  32.674,
+  73.671,
+  66.636,
+  68.484,
+  90.985
+ ],
+ "peak_joint_speed_model_degs": 11.60175629198693,
+ "peak_joint": "J4",
+ "peak_joint_speed_model_per_joint_degs": [
+  8.608571707871306,
+  2.447380599824328,
+  9.680802378258704,
+  11.60175629198693,
+  8.545972142642313,
+  1.0972479632991963
+ ],
+ "joint_limit_margin_deg": 59.015,
+ "sigma_min": 0.1670326684956713,
+ "model_trajectory": "exp3_v100_a200_Y_model_8ms.csv",
+ "end_pose_app": [
+  -262.7612491604218,
+  542.8879789540072,
+  799.4923564237951,
+  -166.283189080428,
+  83.27960046515403,
+  -69.38035984867082
+ ],
+ "end_joints": [
+  -249.23089540428003,
+  30.601095517157393,
+  64.93121574435773,
+  77.74321096131675,
+  76.13472760973549,
+  90.01796544857598
+ ],
+ "dx_mm": 2.2737367544323206e-13,
+ "dy_mm": 100.00000000000028,
+ "dz_mm": 0.0,
+ "real_move_mm": 100.00000000000028,
+ "distance_error_mm": 2.8421709430404007e-13,
+ "offaxis_drift_mm": 2.2737367544323206e-13,
+ "drift": {
+  "names": "dx dz",
+  "d1": 2.2737367544323206e-13,
+  "d2": 0.0
+ },
+ "rotation_change_deg": 0.0,
+ "drpy_deg": [
+  8.526512829121202e-14,
+  0.0,
+  0.0
+ ],
+ "end_vs_target_mm": 3.639754730461873e-13,
+ "result": "REACHED",
+ "model_move_of_reached_joints_mm": 100.00000000000023,
+ "real_minus_model_reached_mm": 5.684341886080802e-14,
+ "peak_joint_speed_robot_degs": 11.57369999999992,
+ "sent_vs_model_max_deg": 5.041186170728906e-07,
+ "sent_vs_model": "64 motion points sent, 24 ms apart; max |target sent - model| 5.04e-07 deg",
+ "robot_log": "exp3_v100_a200_Y_robot_8ms.csv"
+}

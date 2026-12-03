@@ -1,0 +1,45 @@
+{
+ "task": "axis",
+ "experiment": 3,
+ "tag": "exp3_v100_a200",
+ "axis": "Z",
+ "dist_mm": 100.0,
+ "vmax_mms": 100.0,
+ "amax_mms2": 200.0,
+ "dt_s": 0.008,
+ "send_dt_s": 0.024,
+ "send_every_nth_model_point": 3,
+ "resampled_for_sending": true,
+ "mode": "check",
+ "planned_duration_s": 1.512,
+ "model_samples": 190,
+ "start_pose_app": [
+  -263.034,
+  443.494,
+  799.769,
+  -166.283,
+  83.28,
+  -69.38
+ ],
+ "start_joints": [
+  -241.525,
+  32.674,
+  73.671,
+  66.636,
+  68.484,
+  90.985
+ ],
+ "peak_joint_speed_model_degs": 28.88480677064308,
+ "peak_joint": "J3",
+ "peak_joint_speed_model_per_joint_degs": [
+  7.672050196561031e-05,
+  15.952544134648633,
+  28.88480677064308,
+  12.946365026908097,
+  7.614524292876013e-05,
+  1.0077202205138747e-05
+ ],
+ "joint_limit_margin_deg": 59.014989841665184,
+ "sigma_min": 0.12466050285814519,
+ "model_trajectory": "exp3_v100_a200_Z_model_8ms.csv"
+}

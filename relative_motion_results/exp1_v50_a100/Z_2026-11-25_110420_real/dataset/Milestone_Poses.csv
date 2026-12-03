@@ -1,0 +1,3 @@
+milestone,experiment,capture_monotonic_s,capture_wall_time,x_mm,y_mm,z_mm,rx_deg,ry_deg,rz_deg,J1_deg,J2_deg,J3_deg,J4_deg,J5_deg,J6_deg,feedback_source,measured_or_calculated,data_quality
+Axis_Start,axis_Z_exp1_v50_a100,1990677.853687,2026-11-25T11:04:20.663,-263.034000,443.494000,799.769000,-166.283000,83.280000,-69.380000,-241.525000,32.674000,73.671000,66.636000,68.484000,90.985000,"controller app, typed by the operator after the arm stopped",measured,settled reading
+Axis_End,axis_Z_exp1_v50_a100,1990730.186776,2026-11-25T11:05:12.996,-263.024000,443.475000,899.872000,-166.283000,83.280000,-69.380000,-241.525000,47.795000,46.971000,78.215000,68.484000,90.985000,"controller app, typed by the operator after the arm stopped",measured,settled reading

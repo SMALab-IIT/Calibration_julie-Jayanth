@@ -1,0 +1,86 @@
+{
+ "task": "axis",
+ "experiment": 3,
+ "tag": "exp3_v100_a200",
+ "axis": "X",
+ "dist_mm": 100.0,
+ "vmax_mms": 100.0,
+ "amax_mms2": 200.0,
+ "dt_s": 0.008,
+ "send_dt_s": 0.024,
+ "send_every_nth_model_point": 3,
+ "resampled_for_sending": true,
+ "mode": "rviz",
+ "planned_duration_s": 1.512,
+ "model_samples": 190,
+ "start_pose_app": [
+  -263.034,
+  443.494,
+  799.769,
+  -166.283,
+  83.28,
+  -69.38
+ ],
+ "start_joints": [
+  -241.525,
+  32.674,
+  73.671,
+  66.636,
+  68.484,
+  90.985
+ ],
+ "peak_joint_speed_model_degs": 26.086205054707534,
+ "peak_joint": "J1",
+ "peak_joint_speed_model_per_joint_degs": [
+  26.086205054707534,
+  3.9801116032740538,
+  7.065844087581354,
+  9.899915997503285,
+  25.915711233528782,
+  2.9894808741328234
+ ],
+ "joint_limit_margin_deg": 59.015,
+ "sigma_min": 0.1261895835616076,
+ "model_trajectory": "exp3_v100_a200_X_model_8ms.csv",
+ "end_pose_app": [
+  -162.7612491604216,
+  442.88797895400677,
+  799.4923564237953,
+  -166.2831890804281,
+  83.27960046515405,
+  -69.3803598486709
+ ],
+ "end_joints": [
+  -265.1909615931897,
+  36.4517449168457,
+  79.9210299449547,
+  57.09559630647822,
+  91.98949934227646,
+  88.17176357062601
+ ],
+ "dx_mm": 100.00000000000043,
+ "dy_mm": -1.1368683772161603e-13,
+ "dz_mm": 2.2737367544323206e-13,
+ "real_move_mm": 100.00000000000043,
+ "distance_error_mm": 4.263256414560601e-13,
+ "offaxis_drift_mm": 2.5421149729252077e-13,
+ "drift": {
+  "names": "dy dz",
+  "d1": -1.1368683772161603e-13,
+  "d2": 2.2737367544323206e-13
+ },
+ "rotation_change_deg": 0.0,
+ "drpy_deg": [
+  0.0,
+  0.0,
+  -5.684341886080802e-14
+ ],
+ "end_vs_target_mm": 4.963638160851638e-13,
+ "result": "REACHED",
+ "model_move_of_reached_joints_mm": 100.00000000000028,
+ "real_minus_model_reached_mm": 1.4210854715202004e-13,
+ "peak_joint_speed_robot_degs": 25.969425000000946,
+ "sent_vs_model_max_deg": 5.30443642787759e-07,
+ "sent_vs_model": "64 motion points sent, 24 ms apart; max |target sent - model| 5.30e-07 deg",
+ "robot_log": "exp3_v100_a200_X_robot_8ms.csv"
+}

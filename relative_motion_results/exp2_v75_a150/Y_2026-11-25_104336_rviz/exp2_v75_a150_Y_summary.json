@@ -1,0 +1,86 @@
+{
+ "task": "axis",
+ "experiment": 2,
+ "tag": "exp2_v75_a150",
+ "axis": "Y",
+ "dist_mm": 100.0,
+ "vmax_mms": 75.0,
+ "amax_mms2": 150.0,
+ "dt_s": 0.008,
+ "send_dt_s": 0.024,
+ "send_every_nth_model_point": 3,
+ "resampled_for_sending": true,
+ "mode": "rviz",
+ "planned_duration_s": 1.848,
+ "model_samples": 232,
+ "start_pose_app": [
+  -263.034,
+  443.494,
+  799.769,
+  -166.283,
+  83.28,
+  -69.38
+ ],
+ "start_joints": [
+  -241.525,
+  32.674,
+  73.671,
+  66.636,
+  68.484,
+  90.985
+ ],
+ "peak_joint_speed_model_degs": 8.815530803984984,
+ "peak_joint": "J4",
+ "peak_joint_speed_model_per_joint_degs": [
+  6.691425060187612,
+  1.8882876328270868,
+  7.479616372734199,
+  8.815530803984984,
+  6.642466524944211,
+  0.8581521174501177
+ ],
+ "joint_limit_margin_deg": 59.015,
+ "sigma_min": 0.16703266849565798,
+ "model_trajectory": "exp2_v75_a150_Y_model_8ms.csv",
+ "end_pose_app": [
+  -262.76124916042176,
+  542.8879789540069,
+  799.4923564237951,
+  -166.283189080428,
+  83.27960046515405,
+  -69.38035984867082
+ ],
+ "end_joints": [
+  -249.23089540428003,
+  30.601095517157393,
+  64.93121574435777,
+  77.74321096131672,
+  76.13472760973549,
+  90.01796544857598
+ ],
+ "dx_mm": 2.8421709430404007e-13,
+ "dy_mm": 100.00000000000006,
+ "dz_mm": 0.0,
+ "real_move_mm": 100.00000000000006,
+ "distance_error_mm": 5.684341886080802e-14,
+ "offaxis_drift_mm": 2.8421709430404007e-13,
+ "drift": {
+  "names": "dx dz",
+  "d1": 2.8421709430404007e-13,
+  "d2": 0.0
+ },
+ "rotation_change_deg": 0.0,
+ "drpy_deg": [
+  8.526512829121202e-14,
+  0.0,
+  0.0
+ ],
+ "end_vs_target_mm": 2.898457019905882e-13,
+ "result": "REACHED",
+ "model_move_of_reached_joints_mm": 100.00000000000011,
+ "real_minus_model_reached_mm": -5.684341886080802e-14,
+ "peak_joint_speed_robot_degs": 8.801575000000021,
+ "sent_vs_model_max_deg": 5.022572082680199e-07,
+ "sent_vs_model": "78 motion points sent, 24 ms apart; max |target sent - model| 5.02e-07 deg",
+ "robot_log": "exp2_v75_a150_Y_robot_8ms.csv"
+}

@@ -1,0 +1,19 @@
+quantity,x_or_J1,y_or_J2,z_or_J3,rx_or_J4,ry_or_J5,rz_or_J6
+target_pose,528.0840,589.7160,420.7760,-157.3360,29.2420,-115.4290
+controller_joints_old,-316.7890,12.4750,58.4640,53.8870,78.7750,71.0940
+ik_joints_sent,-316.787883,12.489869,58.295919,54.040213,78.773561,71.095373
+real_pose_after,528.1210,589.7520,420.7640,-157.3360,29.2420,-115.4290
+real_joints_after,-316.7890,12.4760,58.4540,53.8960,78.7740,71.0940
+myfk_real_joints,527.4719,589.1229,420.9781,-157.3357,29.2416,-115.4286
+
+ik_solutions,4
+ik_check_mm,4.296e-08
+ik_check_deg,0.000e+00
+pos_err_mm,0.053000
+rot_err_deg,0.000000
+joint_vs_ik_deg,0.158081
+joint_vs_old_deg,0.010000
+fk_real_mm,0.929002
+fk_real_deg,0.000544
+result,PASS
+step4_source,typed from the app

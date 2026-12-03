@@ -1,0 +1,116 @@
+
+================ AXIS MOVE: REAL ARM ================
+
+---- MY model as used ----
+12-row X-first DH from jaka_zu5_fk_validate.m (fk_compare.py), A = Rx(alpha) Tx(a) Rz(theta) Tz(d)
+  alpha [rad]      a [mm]   d [mm]  joint
+  +0.000000      0.000  120.150   J1
+  +1.570800      0.000    0.000   J2
+  +0.000000    430.000    0.000   J3
+  +0.000000      0.000    0.000   fixed
+  +0.000000     -0.012    0.000   fixed
+  +0.000000    368.500 -114.000   J4
+  +0.000000      0.000    0.000   fixed
+  +0.000000   -113.500    0.000   fixed
+  +1.570800      0.000    0.000   J5
+  +0.000000      0.000    0.000   fixed
+  +0.000000    107.000    0.000   fixed
+  -1.570800      0.000    0.000   J6
+tcp [-10.687   1.676 153.578] mm (pure translation). Limits: the stricter of the .m and the URDF.
+
+---- start pose ----
+app joints [deg]   : -241.525 32.674 73.671 66.636 68.484 90.985
+MY model FK of joints: -262.761 442.888 799.492 -166.283 83.280 -69.380
+MY model vs URDF here: 0.000 um
+app pose           : -263.034 443.494 799.769 -166.283 83.280 -69.380
+app vs MY model    : 0.720 mm, 0.000 deg  <- the model error at this pose
+
+---- start = the arm's ACTUAL joints (--start-from joints): no correction ramp ----
+The line is built in MY model from MY FK of the actual joints, so the first joints sent are the joints the arm is at. MY FK vs the app here: 0.720 mm (reported, the line is not shifted onto the app pose).
+
+---- command ----
+Y from 442.888 to 542.888 mm = +100.000 mm, the other two axes and the orientation held
+profile: trapezoid 150 mm/s, 300 mm/s^2
+pass limit (chosen before the run): 0.5 mm, 0.1 deg
+
+================ CHECKS ================
+[PASS] IK solved on all 50 samples
+[PASS] joint limits OK, closest 59.0 deg (J6)
+[PASS] joint speed OK, peak 16.9 deg/s on J4 = 19% of the 90 deg/s limit
+       peak joint acceleration 36.3 deg/s^2 on J4 (no limit on file, shown for information)
+[PASS] peak tool speed 148.8 mm/s, limit 150 (real-arm cap, --real-cap-mms)
+[PASS] no singularity: sigma_min 0.1670 at 100.0 mm along the path (start 0.1687)
+       wrist angle min 68.5 deg | elbow angle min 64.9 deg | wrist centre to J1 axis min 295.0 mm
+       collision objects in the scene: conveyor, conveyor_wall_left, conveyor_wall_right, floor, iit_logo_box, robot_stand, table
+[PASS] no collision on any of the 50 samples (self + cell objects)
+       planned hold error: 3.612 um on the held axes, 0.026 mdeg orientation (including between samples)
+
+---- joints on the path ----
+joint    start       end     range    peak deg/s   URDF limit
+J1   -241.525  -249.231     7.706      11.95     [-359.8, 359.8]
+J2     32.674    30.601     2.073       3.41     [-84.8, 264.7]
+J3     73.671    64.931     8.740      13.58     [-174.8, 174.8]
+J4     66.636    77.743    11.107      16.86     [-84.8, 264.7]
+J5     68.484    76.135     7.651      11.86     [-359.8, 359.8]
+J6     90.985    90.018     0.967       1.50     [-150.0, 150.0]
+
+RESULT: motion is allowed (0 failure(s), 0 warning(s))
+Duration 1.18 s, 50 points, one every 24 ms
+Ramp to q0 1.01 s, hold 2.33 s, then the line.
+  (real arm: the arm holds still 2.33 s at the start so that moveit_server has sent every point before the motion begins: /joint_states is silent while it sends, so the whole motion is then measured)
+  (real arm: after the motion the arm rests 2.3 s at the end (it trails the command, then settles), then turns J6 by 0.5 deg. moveit_server ends a goal as soon as the arm is within 0.2 deg of the last point, so this stops it from ending the motion early; J6 is turned back by a separate small move afterwards)
+
+---- FILTER COMPENSATION (--lpf-comp 0.5 Hz): sent = plan + 0.318 s x joint speed ----
+       the driver filters servo_j at 0.5 Hz (moveit_server.cpp servo_move_use_joint_LPF); the FILTERED arm follows the plan
+       lead of the sent points over the plan: max 5.37 deg (J4)
+[PASS] joint speed of the SENT points: peak 26.3 deg/s on J4 (limit 90)
+[PASS] the SENT points are inside the joint limits
+
+The planned motion is sent to RViz as a ghost.
+REAL ARM: gripper CLOSED, gripper tip selected as the tool in the app, area clear, emergency stop in reach.
+Moving in 3 s, Ctrl-C to cancel ...
+Moving Y +100.000 mm ...
+
+---- 125 Hz trace ----
+SOURCE of the actual joints: /joint_states, resampled every 8 ms
+/joint_states: 875 samples, 100% timed by header.stamp (rest by the callback); raw: /home/julie/Videos/Julie-inspectionfinal/calibration_julie/relative_motion_results/exp4_v150_a300/Y_2026-11-25_110010_real/exp4_v150_a300_Y_robot_8ms_raw.csv
+feedback gaps: median 8.0 ms, 95% 9.1 ms, max 2447.7 ms, 2 gap(s) over 30 ms
+grid: 1186 rows, t = 0.000 .. 9.480 s (0 = goal sent; ramp, motion and 1.5 s settling); measured 875, blank 311
+[WARN] NO FEEDBACK from t = 0.007 to 2.455 s (2448 ms): those rows are blank (measured = 0). The arm was still moving. The real moveit_server sends no /joint_states while it streams the trajectory: add --status-ip 192.168.0.50 to record from the controller instead.
+[WARN] NO FEEDBACK from t = 7.463 to 7.503 s (40 ms): those rows are blank (measured = 0). The arm was still moving. The real moveit_server sends no /joint_states while it streams the trajectory: add --status-ip 192.168.0.50 to record from the controller instead.
+actual vs planned at the same t (measured rows): worst 54.225 mm, 0.6950 deg | best-fit controller lag 312 ms -> worst 18.276 mm after removing it
+peak tool speed (from MY model FK of the actual joints, measured rows): 188.8 mm/s
+trace: /home/julie/Videos/Julie-inspectionfinal/calibration_julie/relative_motion_results/exp4_v150_a300/Y_2026-11-25_110010_real/exp4_v150_a300_Y_robot_8ms.csv
+
+================ RESULT: ARRIVED ================
+
+Turning J6 back 0.50 deg to the end of the motion (separate small move, not part of the experiment) ...
+J6 back: ARRIVED
+
+---- MODEL: tool moved, from the controller joints through the MY model (start = q0) ----
+                  start         end       moved   commanded       error
+x [mm]         -262.761    -262.762      -0.000      +0.000      -0.000
+y [mm]          442.888     542.888    +100.000    +100.000      -0.000
+z [mm]          799.492     799.492      -0.000      +0.000      -0.000
+rx [deg]       -166.283    -166.268      +0.015      +0.000      +0.015
+ry [deg]         83.280      83.279      -0.000      +0.000      -0.000
+rz [deg]        -69.380     -69.365      +0.015      +0.000      +0.015
+orientation change: 0.0018 deg
+This is the model answering itself, so it comes out small on the real arm too. The test is the app pose.
+
+---- joints moved [deg] ----
+joint     real        q0       end     moved
+J1   -241.525  -241.525  -249.231    -7.706
+J2     32.674    32.674    30.601    -2.073
+J3     73.671    73.671    64.931    -8.740
+J4     66.636    66.636    77.743   +11.107
+J5     68.484    68.484    76.135    +7.651
+J6     90.985    90.985    90.016    -0.969
+
+During the line, worst: dx 28.864 um | dz 16.816 um | orientation 18.832 mdeg
+Recorded 876 samples over 9.49 s (planned 7.30 s including the ramp, plus settling)
+
+Now read the end pose in the controller app.
+Type x y z rx ry rz from the app (Enter to skip): No app pose typed, so no REACHED / NOT REACHED result.
+
+Saved: /home/julie/Videos/Julie-inspectionfinal/calibration_julie/relative_motion_results/exp4_v150_a300/Y_2026-11-25_110010_real/move

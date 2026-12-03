@@ -1,0 +1,31 @@
+{
+ "name": "axis_X_exp1_v50_a100",
+ "kind": "axis",
+ "real": false,
+ "dist_mm": 100.0,
+ "vmax": 50.0,
+ "amax": 100.0,
+ "dir": "",
+ "typed_start": [
+  -262.76124916042204,
+  442.8879789540069,
+  799.4923564237951,
+  -166.2831890804281,
+  83.27960046515405,
+  -69.38035984867084
+ ],
+ "typed_start_joints": [
+  -241.525,
+  32.674,
+  73.671,
+  66.636,
+  68.484,
+  90.985
+ ],
+ "test": "speed experiment (axis)",
+ "experiment": 1,
+ "tag": "exp1_v50_a100",
+ "dt_model_s": 0.008,
+ "axis": "X",
+ "raw_dir": "move/dataset_raw"
+}

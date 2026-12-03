@@ -1,0 +1,55 @@
+{
+ "task": "circle",
+ "experiment": 4,
+ "tag": "exp4_v150_a300",
+ "plane": "XY",
+ "radius_mm": 100.0,
+ "dir": "ccw",
+ "u_axis": "X",
+ "vmax_mms": 150.0,
+ "amax_mms2": 300.0,
+ "dt_s": 0.008,
+ "send_dt_s": 0.024,
+ "send_every_nth_model_point": 3,
+ "resampled_for_sending": true,
+ "mode": "check",
+ "planned_duration_s": 5.88,
+ "line_s": 1.176,
+ "circle_s": 4.704,
+ "model_samples": 736,
+ "centre_pose_app": [
+  335.058,
+  170.175,
+  747.693,
+  6.489,
+  -7.844,
+  -130.365
+ ],
+ "centre_joints": [
+  0.529,
+  0.446,
+  87.873,
+  181.486,
+  100.165,
+  -40.466
+ ],
+ "centre_model_mm": [
+  334.8342292440503,
+  170.01634389873345,
+  747.4405815572584
+ ],
+ "peak_joint_speed_model_degs": 38.63790534870668,
+ "peak_joint": "J6",
+ "peak_joint_speed_model_per_joint_degs": [
+  38.03167457461326,
+  4.706693347751397,
+  27.626060040374796,
+  23.682939469897974,
+  1.0065718137884687,
+  38.63790534870668
+ ],
+ "joint_limit_margin_deg": 67.46590118171437,
+ "sigma_min": 0.14435804662762444,
+ "joint_space_closure_deg": 5.4883651583334446e-11,
+ "model_trajectory": "exp4_v150_a300_XY_model_8ms.csv"
+}

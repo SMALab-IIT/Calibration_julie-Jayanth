@@ -1,0 +1,50 @@
+================ IK GOTO CHECK (REAL) ================
+MY model from Jaka_zu5_fk_validate6.m: A = Rx(alpha) Tx(a) Rz(theta) Tz(d)
+   alpha [rad]     a [mm]  theta0     d [mm]  joint
+   +0.00000     0.00000  +0.0000    120.150   J1
+   +1.57080     0.00000  +0.0000      0.000   J2
+   +0.00000   430.00000  +0.0000      0.000   J3
+   +0.00000     0.00000  +1.5708      0.000   fixed
+   +0.00000    -0.01185  -1.5708      0.000   fixed
+   +0.00000   368.50000  +0.0000   -114.000   J4
+   +0.00000     0.00000  +1.5708      0.000   fixed
+   +0.00000  -113.50000  -1.5708      0.000   fixed
+   +1.57080     0.00000  +0.0000      0.000   J5
+   +0.00000     0.00000  +1.5708      0.000   fixed
+   +0.00000   107.00000  -1.5708      0.000   fixed
+   -1.57080     0.00000  +0.0000      0.000   J6
+tcp [mm] [-10.687   1.676 153.578]
+limits [deg] J1 -360..360  J2 -85..265  J3 -175..175  J4 -85..265  J5 -360..360  J6 -150..150
+
+================ STEP 1: controller app ================
+pose   [mm, deg] : 161.433 -308.568 978.455 -74.186 -2.817 -171.938
+joints [deg]     : -97.793 54.243 61.838 79.976 100.246 0.003
+
+================ STEP 2: IK in MY model ================
+Target pose (app)          : 161.433 -308.568 978.455 -74.186 -2.817 -171.938
+MY FK of controller joints : 128.209 -323.305 977.939 -74.186 -2.817 -177.938
+  -> start model error |p| = 36.349 mm, rot 6.0000 deg (MY model vs controller at this posture)
+Singularity check sigma_min(J) = 0.0390  -> WARN: close to a singularity, move is ALLOWED, IK joints can differ from the controller
+
+IK solutions found inside the limits: 4 (one per arm configuration: shoulder / elbow / wrist)
+  #   J1..J6 [deg]                                                      max|q - controller| [deg]
+  1     -91.651    54.266    61.670    80.115   100.109    -0.037       6.1423   <- chosen
+  2    -146.057    62.563    59.155    91.994   150.633    27.250      50.3867
+  3    -146.057   116.711   -59.152   156.153   150.633    27.250     120.9895
+  4     -91.651   110.669   -61.666   147.047   100.109    -0.037     123.5040
+
+Chosen IK joints [deg]     : -91.6507 54.2658 61.6697 80.1148 100.1092 -0.0368
+Controller joints [deg]    : -97.7930 54.2430 61.8380 79.9760 100.2460 0.0030
+IK - controller [deg]      : +6.1423 +0.0228 -0.1683 +0.1388 -0.1368 -0.0398
+Check: MY FK(IK joints) vs target = 8.77e-08 mm, 1.21e-06 deg  -> OK (IK solved)
+
+================ STEP 3: send the IK joints to the robot ================
+Command:
+  python3 model_move.py --joints -97.7930 54.2430 61.8380 79.9760 100.2460 0.0030 --pose 161.433 -308.568 978.455 -74.186 -2.817 -171.938 --goto -91.6507 54.2658 61.6697 80.1148 100.1092 -0.0368 --real
+Running it now (REAL ARM) ...
+----------------------------------------------------------------------
+----------------------------------------------------------------------
+model_move.py exit code 1
+The move did not complete, so there is nothing to compare.
+
+Saved: /home/julie/Videos/Julie-inspectionfinal/calibration_julie/ik_goto_results/2026-11-10_105340_real

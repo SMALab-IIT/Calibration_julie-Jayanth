@@ -1,0 +1,7 @@
+exp3_v100_a200  circle XY R 100 mm CCW  vmax 100 mm/s  amax 200 mm/s^2  dt 0.008 s  (real)
+planned duration 8.304 s (line 1.512 + circle 6.792); sent every 3rd model point (24 ms)
+app: radius error +0.075 mm, closure 0.075 mm, out of plane +0.008 mm, direction 0.0046 deg, orientation 0.0000 deg
+result REACHED (closure <= 0.5 mm, orientation <= 0.1 deg)
+robot log (MY FK): closure 0.028 mm, radius error -0.010 mm, corner cut at S 0.048 mm
+peak joint speed model 25.81 deg/s (J6), robot 25.70 deg/s
+sent vs model: 347 motion points sent, 24 ms apart; max |target sent - model| 4.06e-04 deg; filter compensation on: servo_j points = target + lead, lead max 8.21 deg (sent_servo_j.csv)

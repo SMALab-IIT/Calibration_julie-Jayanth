@@ -1,0 +1,34 @@
+quantity,unit,n,max,min,mean,rms,std,max_abs
+position_error_mm,mm,444,25.091896,0.982785,18.944109,19.619499,5.103478,25.091896
+orientation_error_deg,deg,444,0.016088,0.000003,0.000375,0.000873,0.000788,0.016088
+path_error_mm,mm,760,0.408552,0.000002,0.052029,0.089627,0.072979,0.408552
+x_tracking_error_mm,mm,444,17.776186,-24.958043,-2.135529,14.514691,14.356733,24.958043
+y_tracking_error_mm,mm,444,0.031395,-0.060726,0.001259,0.024459,0.024426,0.060726
+z_tracking_error_mm,mm,444,18.860275,-23.857361,0.010135,13.200299,13.200295,23.857361
+J1_error_deg,deg,444,5.133357,-3.593951,0.437065,2.834301,2.800399,5.133357
+J2_error_deg,deg,444,2.765455,-3.130585,-0.070123,1.906208,1.904918,3.130585
+J3_error_deg,deg,444,4.529172,-4.618912,-0.178765,3.164384,3.159331,4.618912
+J4_error_deg,deg,444,3.101824,-2.552957,0.234098,1.884930,1.870337,3.101824
+J5_error_deg,deg,444,3.569305,-5.098229,-0.433911,2.813677,2.780018,5.098229
+J6_error_deg,deg,444,0.627142,-0.441016,0.055560,0.363666,0.359397,0.627142
+radial_error_mm,mm,667,0.400065,-2.329397,-0.000233,0.167271,0.167271,2.329397
+position_error_lag_compensated_mm,mm,444,6.086063,0.076149,3.218029,3.618740,1.655163,6.086063
+"Circle_Centre: reached pose - MY FK(reached joints), position",mm,1,0.719852,,,,,
+"Circle_Centre: reached pose - MY FK(reached joints), rotation",deg,1,0.000436,,,,,
+"Circle_End: reached pose - MY FK(reached joints), position",mm,1,0.694980,,,,,
+"Circle_End: reached pose - MY FK(reached joints), rotation",deg,1,0.000451,,,,,
+radius_error_mm,mm,1,0.119001,,,,,
+out_of_plane_mm,mm,1,-0.009000,,,,,
+direction_error_deg,deg,1,0.005892,,,,,
+orientation_error_deg,deg,1,0.000117,,,,,
+end_vs_target_mm,mm,1,0.119445,,,,,
+model_reached_radius_error_mm,mm,1,-0.001628,,,,,
+real_minus_model_reached_mm,mm,1,0.120629,,,,,
+fit_radius_mm,mm,1,100.019679,,,,,
+fit_radius_error_mm,mm,1,0.019679,,,,,
+fit_plane_tilt_deg,deg,1,0.002147,,,,,
+flatness_mm,mm,1,0.057276,,,,,
+executed_turn_deg,deg,1,360.000476,,,,,
+end_joint_shortfall_max_deg,deg,1,0.000444,,,,,
+stopped_short_norm_mm,mm,1,0.005896,,,,,
+model_vs_controller_at_end_norm_mm,mm,1,0.694980,,,,,

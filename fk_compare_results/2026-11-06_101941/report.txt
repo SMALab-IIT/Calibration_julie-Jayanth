@@ -1,0 +1,83 @@
+MY model: 9-row DH from jaka_zu5_fk_validate.m, tcp [-10.687   1.676 153.578] mm
+URDF    : config/jaka_zu5.urdf.xacro, world -> tool_tip
+
+==============================================================================
+example_m   (error = Real - FK)
+==============================================================================
+joints [deg]:    -0.001    -0.258   147.441   115.466   100.270    -0.001
+
+            Real    MY model        URDF      MY error    URDF error
+X         42.015      41.967      41.974        +0.048        +0.041  mm
+Y        171.127     170.973     170.971        +0.154        +0.156  mm
+Z        584.783     584.639     584.649        +0.144        +0.134  mm
+Rx        -7.469      -7.469      -7.469        +0.000        +0.000  deg
+Ry       -10.185     -10.185     -10.185        -0.000        -0.000  deg
+Rz       -88.673     -88.674     -88.674        +0.001        +0.001  deg
+
+                                        MY model          URDF
+position error |e_p| [mm]                  0.217         0.210
+rotation error, geodesic [deg]            0.0010        0.0014
+rotation error axis MY    tool [ 0.334 -0.297  0.895]  base [-0.175 -0.169  0.970]
+rotation error axis URDF  tool [ 0.435 -0.381  0.816]  base [-0.266 -0.282  0.922]
+
+MY model vs URDF, same joints: 12.825 um, 0.3679 mdeg  (-0.012 mm at J4 and 1.5708 vs pi/2)
+closer to the real position: URDF, by 7.097 um
+
+FK rotation matrix, MY model:
+[[ 0.022777  0.991781  0.125901]
+ [-0.983979 -0.000034  0.178285]
+ [ 0.176824 -0.127944  0.975891]]
+Real rotation matrix (from RPY):
+[[ 0.022794  0.991782  0.125895]
+ [-0.983978 -0.000018  0.17829 ]
+ [ 0.176827 -0.127941  0.975891]]
+Homogeneous transform T, MY model (TCP):
+[[  0.0228   0.9918   0.1259  41.9667]
+ [ -0.984   -0.       0.1783 170.9727]
+ [  0.1768  -0.1279   0.9759 584.6388]
+ [  0.       0.       0.       1.    ]]
+
+==============================================================================
+x_movement_start   (error = Real - FK)
+==============================================================================
+joints [deg]:  -241.525    32.674    73.671    66.636    68.484    90.985
+
+            Real    MY model        URDF      MY error    URDF error
+X       -263.034    -262.758    -262.761        -0.276        -0.273  mm
+Y        443.503     442.877     442.888        +0.626        +0.615  mm
+Z        799.764     799.489     799.492        +0.275        +0.272  mm
+Rx      -166.283    -166.283    -166.283        -0.000        +0.000  deg
+Ry        83.279      83.280      83.280        -0.001        -0.001  deg
+Rz       -69.381     -69.380     -69.380        -0.001        -0.001  deg
+
+                                        MY model          URDF
+position error |e_p| [mm]                  0.737         0.726
+rotation error, geodesic [deg]            0.0011        0.0010
+rotation error axis MY    tool [ 0.702  0.710 -0.062]  base [-0.668 -0.225 -0.710]
+rotation error axis URDF  tool [ 0.806  0.588 -0.068]  base [-0.542 -0.227 -0.809]
+
+MY model vs URDF, same joints: 12.074 um, 0.2115 mdeg  (-0.012 mm at J4 and 1.5708 vs pi/2)
+closer to the real position: URDF, by 11.898 um
+
+FK rotation matrix, MY model:
+[[ 0.041211 -0.992178 -0.117835]
+ [-0.109524 -0.12171   0.986504]
+ [-0.993129 -0.027749 -0.113683]]
+Real rotation matrix (from RPY):
+[[ 0.041214 -0.992179 -0.11782 ]
+ [-0.109538 -0.121697  0.986505]
+ [-0.993128 -0.027752 -0.113697]]
+Homogeneous transform T, MY model (TCP):
+[[   0.0412   -0.9922   -0.1178 -262.758 ]
+ [  -0.1095   -0.1217    0.9865  442.8768]
+ [  -0.9931   -0.0277   -0.1137  799.4892]
+ [   0.        0.        0.        1.    ]]
+
+==============================================================================
+SUMMARY
+==============================================================================
+pose                        MY mm       MY deg      URDF mm     URDF deg MY-URDF um
+example_m                   0.217       0.0010        0.210       0.0014     12.825
+x_movement_start            0.737       0.0011        0.726       0.0010     12.074
+
+Saved: /home/julie/Videos/Julie-inspectionfinal/calibration_julie/fk_compare_results/2026-11-06_101941

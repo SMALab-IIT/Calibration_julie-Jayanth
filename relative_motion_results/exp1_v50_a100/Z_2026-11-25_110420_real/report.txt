@@ -1,0 +1,95 @@
+================ SPEED EXPERIMENT, AXIS MOVE (REAL) ================
+MY model from Jaka_zu5_fk_validate6.m: A = Rx(alpha) Tx(a) Rz(theta) Tz(d)
+   alpha [rad]     a [mm]  theta0     d [mm]  joint
+   +0.00000     0.00000  +0.0000    120.150   J1
+   +1.57080     0.00000  +0.0000      0.000   J2
+   +0.00000   430.00000  +0.0000      0.000   J3
+   +0.00000     0.00000  +1.5708      0.000   fixed
+   +0.00000    -0.01185  -1.5708      0.000   fixed
+   +0.00000   368.50000  +0.0000   -114.000   J4
+   +0.00000     0.00000  +1.5708      0.000   fixed
+   +0.00000  -113.50000  -1.5708      0.000   fixed
+   +1.57080     0.00000  +0.0000      0.000   J5
+   +0.00000     0.00000  +1.5708      0.000   fixed
+   +0.00000   107.00000  -1.5708      0.000   fixed
+   -1.57080     0.00000  +0.0000      0.000   J6
+tcp [mm] [-10.687   1.676 153.578]
+limits [deg] J1 -360..360  J2 -85..265  J3 -175..175  J4 -85..265  J5 -360..360  J6 -150..150
+
+================ START (typed in the command) ================
+joints [deg]      : -241.525 32.674 73.671 66.636 68.484 90.985
+app pose          : -263.034 443.494 799.769 -166.283 83.280 -69.380
+MY FK of joints   : -262.761 442.888 799.492 -166.283 83.280 -69.380
+app - MY FK       : -0.273 +0.606 +0.277 mm  |0.720| mm (absolute offset of MY model here: cancels in end - start)
+IK(FK) - joints   : max 0.00e+00 deg -> PASS (limit 0.001)
+
+================ SPEED EXPERIMENT ================
+experiment      : Exp 1
+task            : axis Z +100 mm (other two axes and the orientation held), one start, no return
+vmax / amax     : 50 mm/s / 100 mm/s^2 (trapezoid)
+dt              : 0.008 s (model trajectory, IK sampling, robot log)
+planned duration: 2.520 s of motion, 316 model samples (real arm: plus the ramp, the stream-out hold and the end rest that model_move.py adds, printed below)
+results tag     : exp1_v50_a100
+
+---- JOINT CHECK on the 316 model samples (before anything is sent) ----
+[PASS] peak joint speed 15.49 deg/s on J3 (limit 90 deg/s); per joint: J1 0.0 J2 8.4 J3 15.5 J4 7.1 J5 0.0 J6 0.0
+[PASS] joint ranges: closest 59.0 deg to a limit (J6)
+[PASS] sigma_min 0.1247 (warn below 0.05, fail below 0.01)
+
+---- STREAM CHECK: can the 8 ms joint trajectory be sent to the robot at 8 ms? ----
+[NO]  The real driver can not take points every 8 ms:
+      - moveit_server plays each point in int(dt / 8 ms) whole controller cycles: 8 ms points = 1 cycle, and
+        float rounding can make that 0 cycles (the reason the 24 ms points carry 25.6 ms stamps).
+      - it sends every point with servo_j, 8.2-8.4 ms per point (measured 15/16 Nov), slower than a 8 ms
+        playback, so the stream falls behind the arm. The 18 Nov run streamed at 8 ms: the points arrived 9-47 ms
+        apart, the arm juddered and the emergency stop was pressed.
+      WHAT IS SENT INSTEAD: every 3rd point of the same 8 ms trajectory = one point every 24 ms (3 controller
+      cycles). Same trapezoid, same IK, the duration rounded up to the 24 ms grid, so the sent points ARE model
+      points (no resampling, no interpolation). The model trajectory and the robot log stay at 8 ms. After the
+      move the points really sent are compared with the 8 ms model (sent_vs_model_max_deg).
+
+---- FILTER COMPENSATION (real arm, default; --no-lpf-comp turns it off) ----
+      moveit_server.cpp filters every servo_j point with a 0.5 Hz 1st-order joint low-pass (tau 0.318 s). Without
+      compensation the 23 Nov Exp 3 circles ran 3.5-5 mm inside the circle and were cancelled at the 5 mm limit.
+      SENT = plan + 0.318 s x joint speed (on the 24 ms send grid), so the FILTERED arm follows the plan. The model,
+      the checks, commanded.csv and the pass limits stay on the plan; the sent points go to move/dataset_raw/sent_servo_j.csv.
+      lead max 4.91 deg (J3); joint speed of the sent points peak 18.1 deg/s (limit 90) -> PASS
+
+model trajectory: /home/julie/Videos/Julie-inspectionfinal/calibration_julie/relative_motion_results/exp1_v50_a100/Z_2026-11-25_110420_real/exp1_v50_a100_Z_model_8ms.csv (316 rows, 0.008 s apart, 2.520 s)
+model hold error on the held axes 0.000 um, orientation 0.0000 mdeg
+[milestone] Axis_Start: pose -263.034 443.494 799.769 -166.283 83.280 -69.380 | joints -241.525 32.674 73.671 66.636 68.484 90.985 (controller app, typed by the operator after the arm stopped)
+
+---- Straight move Z +100 mm at 50 mm/s, 100 mm/s^2 (model_move.py --move, --start-from joints) ----
+trace: exp1_v50_a100_Z_robot_8ms.csv | 1484 rows over 11.86 s (125 Hz) | measured 1067, blank 417 | worst pos err 17.842 mm, ori 0.7524 deg | peak tool 71.7 mm/s | feedback gap max 3334.7 ms
+[WARN] trace: 417 rows have no real feedback (blank); see the NO FEEDBACK lines above.
+
+The robot has stopped at the END pose (+100 mm along Z). Read the controller app (Enter or Ctrl+C = finish).
+  pose   x y z rx ry rz : typed: -263.024 443.475 899.872 -166.283 83.280 -69.380
+  joints J1..J6        : typed: -241.525 47.795 46.971 78.215 68.484 90.985
+[milestone] Axis_End: pose -263.024 443.475 899.872 -166.283 83.280 -69.380 | joints -241.525 47.795 46.971 78.215 68.484 90.985 (controller app, typed by the operator after the arm stopped)
+[dataset] axis_Z_exp1_v50_a100: PASS | 261 rows (motion 127) | valid 0, interpolated 261, missing 0 | source /joint_states | QC: 26 PASS, 1 WARN, 1 FAIL
+   [FAIL] 2 Axis trajectory starts at the reached start pose: planned first point - Axis_Start = 0.7196 mm
+   [WARN] 15 Sample interval 20 ms: analysis grid = 20 ms (exact). COMMANDED points are 24 ms apart: moveit_server plays a point in int(dt/8 ms) controller cycles, so 20 ms points would play in 16 ms and run 25% too fast (62.5 mm/s). Kept at 24 ms.
+workbook: /home/julie/Videos/Julie-inspectionfinal/calibration_julie/relative_motion_results/exp1_v50_a100/Z_2026-11-25_110420_real/axis_Z_synchronized.xlsx
+master  : /home/julie/Videos/Julie-inspectionfinal/calibration_julie/validation_results/JAKA_ZU5_trajectory_validation_master.xlsx
+
+================ RESULT: Z +100 mm (app end - app start) ================
+  real move  dx +0.010  dy -0.019  dz +100.103 mm   |delta| 100.103 mm
+  along Z    100.103 mm   ERROR against 100 mm: +0.103 mm
+  off-axis drift  dx dy = +0.010, -0.019 mm  (|drift| 0.021 mm)
+  rotation change 0.0000 deg (drpy +0.0000 +0.0000 +0.0000)
+  |end - (start + 100 mm along Z)| 0.105 mm -> REACHED (0.5 mm / 0.1 deg)
+  MY model, joints really reached: 99.998 mm along Z -> real - model(reached) +0.105 mm
+
+---- points sent vs the 8 ms model ----
+106 motion points sent, 24 ms apart; max |target sent - model| 4.05e-04 deg; filter compensation on: servo_j points = target + lead, lead max 4.91 deg (sent_servo_j.csv)
+robot log: /home/julie/Videos/Julie-inspectionfinal/calibration_julie/relative_motion_results/exp1_v50_a100/Z_2026-11-25_110420_real/exp1_v50_a100_Z_robot_8ms.csv
+  1484 rows every 0.008 s over 11.86 s (whole task), 1067 with real feedback; pose = MY FK of the logged joints (the controller gives no pose at this rate)
+peak joint speed: model 15.49 deg/s (J3), robot 16.49 deg/s
+plots: /home/julie/Videos/Julie-inspectionfinal/calibration_julie/relative_motion_results/exp1_v50_a100/Z_2026-11-25_110420_real/exp1_v50_a100_Z_plots.png
+summary: /home/julie/Videos/Julie-inspectionfinal/calibration_julie/relative_motion_results/exp1_v50_a100/Z_2026-11-25_110420_real/exp1_v50_a100_Z_summary.json / .txt
+summary table: one row appended to /home/julie/Videos/Julie-inspectionfinal/calibration_julie/speed_experiment_summary.csv
+
+Run complete. Reset the robot manually to the start pose, then run the next experiment.
+
+Saved: /home/julie/Videos/Julie-inspectionfinal/calibration_julie/relative_motion_results/exp1_v50_a100/Z_2026-11-25_110420_real

@@ -1,0 +1,45 @@
+{
+ "kind": "circle",
+ "real": true,
+ "master_clock": "time.monotonic() (CLOCK_MONOTONIC, shared by all processes)",
+ "t0_monotonic": 1994672.479391764,
+ "t0_wall_unix": 1795588855.289369,
+ "ros_minus_monotonic_s": 1793594182.8099773,
+ "note_ros": "ROS header stamps = ROS clock = wall clock here (no sim time); master t = stamp - (wall - monotonic)",
+ "dt_cmd_s": 0.024,
+ "n_points": 1081,
+ "n_pre_motion": 444,
+ "t_ramp_s": 1.008,
+ "t_hold_s": 9.648,
+ "events_rel_t0_s": {
+  "goal_sent": 0.0,
+  "motion_start_cmd": 10.656,
+  "motion_end_cmd": 21.384,
+  "trajectory_end_cmd": 25.92,
+  "timeline_end_cmd": 25.416,
+  "result_received": 26.83856076397933,
+  "settle_end": 28.343234219122678,
+  "outcome": "arrived"
+ },
+ "phase_codes": "0 ramp, 1 hold, 2 motion, 3 rest (end of a closed path), 4 exit (J6 turn, closed path)",
+ "stream_model": {
+  "s_per_point": 0.0095,
+  "margin_s": 0.5
+ },
+ "lpf_comp_hz": 0.5,
+ "circle_centre_model_mm": [
+  -262.76128043143393,
+  442.88831698891147,
+  799.4921993059835
+ ],
+ "circle_radius_mm": 100.0,
+ "circle_start_from": "joints",
+ "line_then_circle": true,
+ "circle_start_cmd": 12.504,
+ "radius_point_model_mm": [
+  -162.76128043143393,
+  442.88831698891147,
+  799.4921993059835
+ ],
+ "plane": "XZ"
+}

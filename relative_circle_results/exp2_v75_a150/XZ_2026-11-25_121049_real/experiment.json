@@ -1,0 +1,23 @@
+{
+ "name": "circle_XZ_exp2_v75_a150",
+ "kind": "circle",
+ "real": true,
+ "radius_mm": 100.0,
+ "radius_nominal_mm": 100.0,
+ "vmax": 75.0,
+ "amax": 150.0,
+ "dir": "ccw",
+ "phi0": 0.0,
+ "centre_mm": [
+  -262.761249160422,
+  442.88797895400694,
+  799.4923564237952
+ ],
+ "line_then_circle": true,
+ "test": "speed experiment (circle, one move)",
+ "experiment": 2,
+ "tag": "exp2_v75_a150",
+ "dt_model_s": 0.008,
+ "plane": "XZ",
+ "raw_dir": "move/dataset_raw"
+}

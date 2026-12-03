@@ -1,0 +1,28 @@
+quantity,unit,n,max,min,mean,rms,std,max_abs
+position_error_mm,mm,59,6.442967,0.000003,3.232840,3.690353,1.779732,6.442967
+orientation_error_deg,deg,59,0.000192,0.000000,0.000104,0.000126,0.000070,0.000192
+path_error_mm,mm,180,0.033471,0.000003,0.007591,0.013127,0.010710,0.033471
+x_tracking_error_mm,mm,59,0.000003,-0.029019,-0.015262,0.018794,0.010968,0.029019
+y_tracking_error_mm,mm,59,-0.000002,-6.442932,-3.232762,3.690289,1.779743,6.442932
+z_tracking_error_mm,mm,59,0.016911,0.000001,0.008421,0.010682,0.006572,0.016911
+J1_error_deg,deg,59,0.503842,0.000000,0.249524,0.285184,0.138084,0.503842
+J2_error_deg,deg,59,0.142922,0.000000,0.067237,0.078289,0.040106,0.142922
+J3_error_deg,deg,59,0.545014,0.000000,0.281409,0.323646,0.159862,0.545014
+J4_error_deg,deg,59,0.000000,-0.707026,-0.358205,0.409971,0.199412,0.707026
+J5_error_deg,deg,59,0.000000,-0.500244,-0.247738,0.283141,0.137095,0.500244
+J6_error_deg,deg,59,0.063060,0.000000,0.031325,0.035807,0.017346,0.063060
+position_error_lag_compensated_mm,mm,59,1.085044,0.000000,0.198341,0.272129,0.186320,1.085044
+"Axis_Start: reached pose - MY FK(reached joints), position",mm,1,0.719852,,,,,
+"Axis_Start: reached pose - MY FK(reached joints), rotation",deg,1,0.000436,,,,,
+"Axis_End: reached pose - MY FK(reached joints), position",mm,1,0.783557,,,,,
+"Axis_End: reached pose - MY FK(reached joints), rotation",deg,1,0.000936,,,,,
+displacement_error_mm,mm,1,0.083000,,,,,
+cross_axis_drift_mm x,mm,1,0.013000,,,,,
+cross_axis_drift_mm z,mm,1,-0.002000,,,,,
+length_mm,mm,1,100.083001,,,,,
+orientation_change_deg,deg,1,0.000117,,,,,
+end_offset_mm,mm,1,0.084036,,,,,
+start_offset_mm,mm,1,0.000000,,,,,
+end_joint_shortfall_max_deg,deg,1,0.000407,,,,,
+stopped_short_norm_mm,mm,1,0.004257,,,,,
+model_vs_controller_at_end_norm_mm,mm,1,0.783557,,,,,

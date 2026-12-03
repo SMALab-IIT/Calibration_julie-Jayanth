@@ -1,0 +1,3 @@
+milestone,experiment,capture_monotonic_s,capture_wall_time,x_mm,y_mm,z_mm,rx_deg,ry_deg,rz_deg,J1_deg,J2_deg,J3_deg,J4_deg,J5_deg,J6_deg,feedback_source,measured_or_calculated,data_quality
+Circle_Centre,circle_XZ_exp1_v50_a100,1994246.879249,2026-11-25T12:03:49.689,-262.761249,442.887979,799.492356,-166.283189,83.279600,-69.380360,-241.525000,32.674000,73.671000,66.636000,68.484000,90.985000,mock arm: /joint_states + URDF FK (simulation),measured (simulation),simulation reading
+Circle_End,circle_XZ_exp1_v50_a100,1994274.997474,2026-11-25T12:04:17.807,-162.761249,442.887979,799.492356,-166.283189,83.279600,-69.380360,-265.190962,36.451745,79.921030,57.095596,91.989499,88.171764,mock arm: /joint_states + URDF FK (simulation),measured (simulation),simulation reading

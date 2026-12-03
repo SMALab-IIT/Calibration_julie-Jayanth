@@ -1,0 +1,19 @@
+quantity,x_or_J1,y_or_J2,z_or_J3,rx_or_J4,ry_or_J5,rz_or_J6
+target_pose,-263.0340,443.5030,799.7640,-166.2830,83.2790,-69.3810
+controller_joints_old,-241.5250,32.6740,73.6710,66.6360,68.4840,90.9850
+ik_joints_sent,-241.535587,32.685268,73.546898,66.748683,68.493693,90.983782
+real_pose_after,-263.0334,443.5029,799.7648,-166.2832,83.2791,-69.3812
+real_joints_after,-241.5356,32.6853,73.5469,66.7487,68.4937,90.9838
+myfk_real_joints,-263.0337,443.5027,799.7644,-166.2832,83.2791,-69.3812
+
+ik_solutions,4
+ik_check_mm,1.261e-08
+ik_check_deg,1.708e-06
+pos_err_mm,0.000981
+rot_err_deg,0.000061
+joint_vs_ik_deg,0.000032
+joint_vs_old_deg,0.124100
+fk_real_mm,0.000573
+fk_real_deg,0.000001
+result,PASS
+step4_source,SIMULATION: mock /joint_states + URDF tool tip (no controller app)

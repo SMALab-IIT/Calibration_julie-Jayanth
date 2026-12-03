@@ -1,0 +1,38 @@
+item,value
+master clock,"time.monotonic() (CLOCK_MONOTONIC, shared by all processes)"
+"t0 (goal sent), monotonic [s]",1996581.829568
+t0 wall clock [unix s],1795590764.639545
+ROS time - monotonic [s],1793594182.809977
+ROS stamp note,ROS header stamps = ROS clock = wall clock here (no sim time); master t = stamp - (wall - monotonic)
+trajectory start event,motion_start_cmd = 1.5620 s after the goal
+trajectory end event,motion_end_cmd = 7.4420 s
+settle end,8.9526 s
+ramp / hold before the motion [s],1.008 / 0.504 (excluded from the timeline)
+common time step [s],0.020000
+common rows,370
+interpolation,linear between the two original samples around a row (joints unwrapped); orientation slerp
+max interpolation gap [s],0.040000
+commanded points,309
+commanded interval [ms],24.0
+planned samples,246
+actual source used,/joint_states
+source choice,/joint_states: the only joint source recorded
+x_real..rz_real,no controller stream recorded: x_real..rz_real blank
+/joint_states: source,/joint_states
+/joint_states: samples,8882
+/joint_states: samples_in_window,7324
+/joint_states: rate_hz,992.068590
+/joint_states: gap_median_ms,1.000000
+/joint_states: gap_p95_ms,1.044000
+/joint_states: gap_max_ms,3.914000
+/joint_states: gaps_over_limit,0
+/joint_states: gap_max_in_window_ms,3.887000
+/joint_states: t_first_s,0.000553
+/joint_states: t_last_s,8.952555
+rows VALID,0
+rows INTERPOLATED,370
+rows MISSING,0
+rows INVALID,0
+best-fit lag [s] (reported only),0.004000
+fitted controller playback period [ms] (report only; nominal 24),"24.0 (with lag 50 ms, RMS 0.038 deg)"
+timeline end,settling until the recording stopped
